@@ -1,6 +1,26 @@
 On completion, certain steps will collate and format the tool output from all patients.
 
 ### DNA
+```
+PROJECT
+├── BWA
+│   ├── logs
+│   ├── SAMPLE1
+│   │   ├── SMP-001-N
+│   │   └── SMP-001-T
+│   └── SMP-002
+│       ├── SMP-002-N
+│       ├── SMP-002-T1
+│       └── SMP-002-T2
+└── output_file.tsv
+```
+
+- bwa.pl
+  - will output merged (duplicate-marked), sorted, bwa-aligned BAMs and
+  - bwa_bam_config.yaml for use with gatk.pl
+- gatk.pl
+  - will output indel-realigned, base-quality score recalibrated BAMs and
+  - gatk_bam_config.yaml for use with downstream scripts
 - contest.pl
   - will use collect_contest_output.R to collect contamination estimates from all processed samples
   - output includes: DATE_projectname_ContEst_output.tsv (combined META and READGROUP estimates)
@@ -15,7 +35,11 @@ On completion, certain steps will collate and format the tool output from all pa
   - will use count_callable_bases.R to collect total callable base details:
     - DATE_projectname_total_bases_covered.tsv
     - DATE_projectname_CallableBases.RData
+- haplotype_caller.pl
+  - will output .g.vcf files for each sample
 - genotype_gvcfs.pl
+  - will output multi-sample, variant score quality recalibrated vcf
+  - will run filter_germline_genotypes.pl to extract probable germline variants for each patient
   - will use collect_germline_genotypes.R to collect genotypes from all processed samples
   - output includes:
     - DATE_projectname_germline_genotypes.tsv (position x sample matrix)
