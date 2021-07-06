@@ -1,9 +1,5 @@
 # PughLab pipeline suite
 
-## Table of contents:
-* [Input file format](https://github.com/pughlab/pipeline-suite/wiki/Input-files)
-* [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline))
-
 ## Installation and Dependencies
 This is a collection of pipelines to be used for NGS (both DNA and RNA) analyses, from alignment to variant calling.
 
@@ -18,3 +14,8 @@ https://CRAN.R-project.org/package=BoutrosLab.plotting.general
 
 ## Overview
 ![](https://github.com/pughlab/pipeline-suite/blob/master/pughlab_pipeline_suite.png)
+
+## Table of contents
+1. [Input file format](https://github.com/pughlab/pipeline-suite/wiki/Input-files)
+2. [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline))
+3. [Tips and Suggestions](https://github.com/pughlab/pipeline-suite/wiki/Tips-and-Suggestions)
