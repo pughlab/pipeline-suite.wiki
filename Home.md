@@ -1,3 +1,5 @@
+# PughLab pipeline suite
+
 ## Installation and Dependencies
 This is a collection of pipelines to be used for NGS (both DNA and RNA) analyses, from alignment to variant calling.
 
