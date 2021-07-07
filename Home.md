@@ -18,4 +18,5 @@ https://CRAN.R-project.org/package=BoutrosLab.plotting.general
 ## Table of contents
 1. [Input file format](https://github.com/pughlab/pipeline-suite/wiki/Input-files)
 2. [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline))
-3. [Tips and Suggestions](https://github.com/pughlab/pipeline-suite/wiki/Tips-and-Suggestions)
+3. [DNA Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure)
+4. [Tips and Suggestions](https://github.com/pughlab/pipeline-suite/wiki/Tips-and-Suggestions)
