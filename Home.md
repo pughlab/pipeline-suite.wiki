@@ -25,4 +25,7 @@ DNA Pipeline
     3) [Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure)
     4) [Using a panel of normals for filtering](https://github.com/pughlab/pipeline-suite/wiki/Panel-of-Normals)
 3) RNA Pipeline
+    1) [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline)-(RNA))
+    2) [Running individual tools](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools-(RNA))
+    3) [Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure-(RNA))
 4) [Tips for saving space](https://github.com/pughlab/pipeline-suite/wiki/Tips-for-saving-space)
