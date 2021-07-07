@@ -28,11 +28,12 @@ perl ~/git/pipeline-suite/scripts/format_interval_bed.pl \
 -r /path/to/reference.fa
 </code></pre>
 
-Make sure you have write permissions on the directory containing the intervals bed file as this will write output files to the same directory as the original bed file!
+Make sure you have write permissions on the directory containing the intervals bed file as this will write output files to the same directory as the original bed file! If you don't have write permissions, create a symlink in a folder you do have permission for (ie, the project directory) and use that.
 
 4. Run DNA (or RNA) pipeline
 <pre><code>module load perl
 
+# DNA
 perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/dna_fastq_config.yaml \
@@ -41,6 +42,14 @@ perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
 --create_report \
 -c slurm \
 --dry-run { optional }
+
+# RNA
+perl pughlab_rnaseq_pipeline.pl \
+-t /path/to/rna_pipeline_config.yaml \
+-d /path/to/fastq_rna_config.yaml\
+--create-report \
+-c slurm \
+--remove \
 </code></pre>
 
-This will generate the directory structure in the output directory (provided in /path/to/dna_pipeline_config.yaml), including a "logs/run_DNA_pipeline_TIMESTAMP/" directory containing a file "run_DNASeq_pipeline.log" which lists the individual tool commands; these can be run separately if "--dry-run" was set, or in the event of a failure at any stage and you don't need to re-run the entire thing (***Note:*** doing so would not regenerate files that already exist).
+This will generate the directory structure in the output directory (provided in /path/to/dna_pipeline_config.yaml or /path/to/rna_pipeline_config.yaml), including a "logs/run_{D|R}NA_pipeline_TIMESTAMP/" directory containing a file "run_{D|R}NASeq_pipeline.log" which lists the individual tool commands; these can be run separately if "--dry-run" was set, or in the event of a failure at any stage and you don't need to re-run the entire thing (***Note:*** doing so would not regenerate files that already exist).
