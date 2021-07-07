@@ -1,9 +1,8 @@
-On completion, certain steps will collate and format the tool output from all patients.
-
-### DNA
+### Directory Structure
 ```
 PROJECT
 ├── BWA
+│   ├── bwa_bam_config.yaml
 │   ├── logs
 │   ├── SAMPLE1
 │   │   ├── SMP-001-N
@@ -12,9 +11,53 @@ PROJECT
 │       ├── SMP-002-N
 │       ├── SMP-002-T1
 │       └── SMP-002-T2
-└── output_file.tsv
+├── GATK
+│   ├── gatk_bam_config.yaml
+│   ├── logs
+│   ├── SAMPLE1
+│   │   ├── SMP-001-N
+│   │   └── SMP-001-T
+│   └── SMP-002
+│       ├── SMP-002-N
+│       ├── SMP-002-T1
+│       └── SMP-002-T2
+├── BAMQC
+│   ├── Coverage
+│   │   ├── date_PROJECTNAME_Coverage_summary.tsv
+│   │   ├── date_PROJECTNAME_total_bases_covered.tsv
+│   │   ├── logs
+│   │   ├── SAMPLE1
+│   │   │   ├── CallableBases.tsv
+│   │   │   ├── SMP-001-N_DepthOfCoverage.*
+│   │   │   └── SMP-001-T_DepthOfCoverage.*
+│   │   └── SMP-002
+│   │       ├── CallableBases.tsv
+│   │       ├── SMP-002-N_DepthOfCoverage.*
+│   │       ├── SMP-002-T1_DepthOfCoverage.*
+│   │       └── SMP-002-T2_DepthOfCoverage.*
+│   ├── SequenceMetrics
+│   │   ├── date_PROJECTNAME_ContaminationEstimates.tsv
+│   │   ├── date_PROJECTNAME_SequenceArtefacts.tsv
+│   │   ├── date_PROJECTNAME_CoverageHistogram.tsv
+│   │   ├── logs
+│   │   ├── SAMPLE1
+│   │   │   ├── SMP-001-N_{contamination.table,*metrics}
+│   │   │   └── SMP-001-T_{contamination.table,*metrics}
+│   │   └── SMP-002
+│   │       ├── SMP-002-N_{contamination.table,*metrics}
+│   │       ├── SMP-002-T1_{contamination.table,*metrics}
+│   │       └── SMP-002-T2_{contamination.table,*metrics}
+└── logs
+    └── run_DNA_pipeline_timestamp
+        ├── pughlab_dna_pipeline__run_bwa
+        ├── pughlab_dna_pipeline__run_gatk
+        ├── pughlab_dna_pipeline__run_coverage
+        └── pughlab_dna_pipeline__run_run_qc
 ```
 
+### Final outputs
+
+**preprocessing**:
 - bwa.pl
   - will output merged (duplicate-marked), sorted, bwa-aligned BAMs and
   - bwa_bam_config.yaml for use with gatk.pl
@@ -35,6 +78,8 @@ PROJECT
   - will use count_callable_bases.R to collect total callable base details:
     - DATE_projectname_total_bases_covered.tsv
     - DATE_projectname_CallableBases.RData
+
+**variant_calling**:
 - haplotype_caller.pl
   - will output .g.vcf files for each sample
 - genotype_gvcfs.pl
@@ -54,8 +99,15 @@ PROJECT
     - DATE_projectname_Sequenza_ploidy_purity.tsv (*best* purity and ploidy estimates)
     - DATE_projectname_Sequenza_cna_gene_matrix.tsv (thresholded CN status; gene x patient matrix; a gene is considered to have a CNA if >20 bases overlap with a discovered segment)
     - DATE_projectname_Sequenza_ratio_gene_matrix.tsv (log2(depth.ratio); gene x patient matrix; a gene is considered to have a CNA if >20 bases overlap with a discovered segment)
-    - DATE_projectname_segments_for_gistic.tsv and DATE_projectname_markerss_for_gistic.tsv (log2(depth.ratio) for input to GISTIC2.0)
+    - DATE_projectname_segments_for_gistic.tsv and DATE_projectname_markers_for_gistic.tsv (log2(depth.ratio) for input to GISTIC2.0)
     - DATE_projectname_segments_for_cbioportal.tsv (log2(depth.ratio) formatted for cbioportal)
+- gatk_cnv.pl
+  - will use collect_gatk_cnv_output.R to collect SCNV calls from all processed samples
+  - output includes:
+    - DATE_projectname_gatk_pga_estimates.tsv
+    - DATE_projectname_gatk_ratio_gene_matrix.tsv (log2(depth.ratio); gene x patient matrix; a gene is considered to have a CNA if >20 bases overlap with a discovered segment)
+    - DATE_projectname_gatk_cnv_for_gistic.tsv (log2(depth.ratio) for input to GISTIC2.0)
+    - DATE_projectname_gatk_cnv_for_cbioportal.tsv (log2(depth.ratio) formatted for cbioportal)
 - mavis.pl
   - will use collect_mavis_output.R to collect SV calls from all samples
   - output includes:
@@ -63,3 +115,11 @@ PROJECT
     - DATE_projectname_svs_for_cbioportal.tsv (SVs in format required by cBioportal)
 - msi_sensor.pl
   - will use collect_msi_estimates.R to collect MSI output from all samples: DATE_projectname_msi_estimates.tsv 
+
+**create_report**:
+- final Report.pdf
+- plots directory containing:
+  - qc summary plots and concerns for manual review (qc_concerns.tex)
+  - ensemble mutation calls: DATE_projectname_ensemble_mutation_data.tsv
+  - mutation landscape plots for SNV (somatic and germline), SV (somatic and germline [if available]) and SCNAs
+  - detailed methods (methods.tex)
