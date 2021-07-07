@@ -72,3 +72,13 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
+
+### create final report
+<pre><code>perl pughlab_pipeline_auto_report.pl \
+-t /path/to/rna_pipeline_config.yaml \
+-d DATE \
+-c slurm \
+--dry-run
+</code></pre>
+
+This report generator is still a work in progress and may not run correctly if only a subset of tools were run!
