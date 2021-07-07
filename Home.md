@@ -13,6 +13,8 @@ Additionally, the report generation portion of this tool requires installation o
 https://CRAN.R-project.org/package=BoutrosLab.plotting.general
 
 ## Overview
+DNA Pipeline
+
 ![](https://github.com/pughlab/pipeline-suite/blob/master/pughlab_pipeline_suite.png)
 
 ## Table of contents
