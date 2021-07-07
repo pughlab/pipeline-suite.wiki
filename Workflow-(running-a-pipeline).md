@@ -15,7 +15,7 @@ perl ~/git/pipeline-suite/collect_fastqc_metrics.pl \
 {optional: --rna, --dry-run }
 </code></pre>
 
-Be sure to run FASTQC to verify fastq quality prior to running downstream pipelines. In particular, ensure read length is consistent, GC content is similar (typically between 40-60%) and files are unique (no duplicated md5sums).
+Be sure to run FASTQC to verify fastq quality prior to running downstream pipelines. In particular, ensure read length is consistent, GC content is similar (typically between 40-60%) and files are unique (no duplicated md5sums). Check here for example [output](https://github.com/pughlab/pipeline-suite/wiki/FASTQC-output).
 
 3. Prepare interval files (ie, for WXS)
 
