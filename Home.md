@@ -23,4 +23,4 @@ DNA Pipeline
 3. [Running individual tools](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools)
 4. [DNA Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure)
 5. [Tips and Suggestions](https://github.com/pughlab/pipeline-suite/wiki/Tips-and-Suggestions)
-6. [Using panel of normals](https://github.com/pughlab/pipeline-suite/wiki/Panel-of-Normals)
+6. [Using a panel of normals for filtering](https://github.com/pughlab/pipeline-suite/wiki/Panel-of-Normals)
