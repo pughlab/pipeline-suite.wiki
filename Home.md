@@ -19,13 +19,12 @@ DNA Pipeline
 
 ## Table of contents
 1) [Input file format](https://github.com/pughlab/pipeline-suite/wiki/Input-files)
-2) DNA Pipeline
-    1) [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline))
-    2) [Running individual tools](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools)
-    3) [Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure)
-    4) [Using a panel of normals for filtering](https://github.com/pughlab/pipeline-suite/wiki/Panel-of-Normals)
-3) RNA Pipeline
-    1) [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline)-(RNA))
-    2) [Running individual tools](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools-(RNA))
-    3) [Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure-(RNA))
-4) [Tips for saving space](https://github.com/pughlab/pipeline-suite/wiki/Tips-for-saving-space)
+2) [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline))
+3) DNA Pipeline
+    1) [Running individual tools](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools)
+    2) [Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure)
+    3) [Using a panel of normals for filtering](https://github.com/pughlab/pipeline-suite/wiki/Panel-of-Normals)
+4) RNA Pipeline
+    1) [Running individual tools](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools-(RNA))
+    2) [Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure-(RNA))
+5) [Tips for saving space](https://github.com/pughlab/pipeline-suite/wiki/Tips-for-saving-space)
