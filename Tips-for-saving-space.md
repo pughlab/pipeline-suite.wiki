@@ -1,6 +1,4 @@
-## Tips and Suggestions
-
-### Space Saver
+### Remove large intermediate files
 If your project is quite large (>20 samples), you may prefer to run the preprocessing steps in batches (to produce the final GATK-processed bams and remove BWA intermediates to free up space). To accomplish this, subset the data config (ie, path/to/dna_fastq_config.yaml; be sure to not split up multiple samples from each patient) and only indicate --preprocessing in the command:
 
 <pre><code>module load perl
@@ -25,4 +23,11 @@ perl pughlab_dnaseq_pipeline.pl \
 --create_report \
 -c slurm \
 --remove 
+</code></pre>
+
+### VCF2MAF
+All SNV calling steps run vcf2maf as a final step. VCF2MAF produces very large log files. Once complete, please remove/trim these files to free up space! For example
+<pre><code>for i in logs/run_vcf2maf_and_VEP_*/slurm/s*out; do
+  grep -v 'WARNING' $i > $i.trim; rm $i;
+done
 </code></pre>
