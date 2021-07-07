@@ -18,10 +18,11 @@ DNA Pipeline
 ![](https://github.com/pughlab/pipeline-suite/blob/master/pughlab_pipeline_suite.png)
 
 ## Table of contents
-1. [Input file format](https://github.com/pughlab/pipeline-suite/wiki/Input-files)
-2. DNA Pipeline:
-  i. [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline))
-  ii. [Running individual tools](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools)
-  iii. [Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure)
-  iv. [Using a panel of normals for filtering](https://github.com/pughlab/pipeline-suite/wiki/Panel-of-Normals)
-3. [Tips for saving space](https://github.com/pughlab/pipeline-suite/wiki/Tips-for-saving-space)
+1) [Input file format](https://github.com/pughlab/pipeline-suite/wiki/Input-files)
+2) DNA Pipeline
+    1) [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline))
+    2) [Running individual tools](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools)
+    3) [Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure)
+    4) [Using a panel of normals for filtering](https://github.com/pughlab/pipeline-suite/wiki/Panel-of-Normals)
+3) RNA Pipeline
+4) [Tips for saving space](https://github.com/pughlab/pipeline-suite/wiki/Tips-for-saving-space)
