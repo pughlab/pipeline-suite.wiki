@@ -53,3 +53,8 @@ perl pughlab_rnaseq_pipeline.pl \
 </code></pre>
 
 This will generate the directory structure in the output directory (provided in /path/to/dna_pipeline_config.yaml or /path/to/rna_pipeline_config.yaml), including a "logs/run_{D|R}NA_pipeline_TIMESTAMP/" directory containing a file "run_{D|R}NASeq_pipeline.log" which lists the individual tool commands; these can be run separately if "--dry-run" was set, or in the event of a failure at any stage and you don't need to re-run the entire thing (***Note:*** doing so would not regenerate files that already exist).
+
+### Resuming a run:
+If the initial run is unsuccessful or incomplete, check the logs to identify the problem - it is most likely due to insufficient memory or runtime allocation. In this case, update the necessary parameters for the affected stage in the dna_pipeline_config.yaml or rna_pipeline_config.yaml .
+
+Now, rerun individual tool commands (as found in /path/to/output/directory/logs/TIMESTAMP/run_{D|R}NASeq_pipeline.log).
