@@ -17,6 +17,10 @@ DNA Pipeline
 
 ![](https://github.com/pughlab/pipeline-suite/blob/master/pughlab_pipeline_suite.png)
 
+RNA Pipeline
+
+![](https://github.com/pughlab/pipeline-suite/blob/master/pughlab_rna_pipeline_suite.png)
+
 ## Table of contents
 1) [Input file format](https://github.com/pughlab/pipeline-suite/wiki/Input-files)
 2) [Workflow (How to start a project)](https://github.com/pughlab/pipeline-suite/wiki/Workflow-(running-a-pipeline))
