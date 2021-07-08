@@ -58,3 +58,20 @@ This will generate the directory structure in the output directory (provided in 
 If the initial run is unsuccessful or incomplete, check the logs to identify the problem - it is most likely due to insufficient memory or runtime allocation. In this case, update the necessary parameters for the affected stage in the dna_pipeline_config.yaml or rna_pipeline_config.yaml .
 
 Now, rerun individual tool commands (as found in /path/to/output/directory/logs/TIMESTAMP/run_{D|R}NASeq_pipeline.log).
+
+### DNA Pipeline Notes:
+The following tools will produce a Panel of Normals if normal samples are provided:
+- only if requested (--create-panel-of-normals): _MuTect (v1), MuTect2, Strelka_
+- by default, unless an external panel is provided (--pon, or in dna_pipeline_config.yaml): _VarDict, VarScan_
+
+The following tools will only run on T/N pairs:
+- _ContEst_ (Note, ContEst is and older tool and contamination estimates for both T/N and tumour-only samples are provided by get_sequencing_metrics.pl)
+- _SomaticSniper, Sequenza, NovoBreak_ (set run: N for each of these tools in dna_pipeline_config.yaml if running a tumour-only cohort)
+
+The following tools require at least 1 normal sample to estimate baseline distribution (set run: N for each of these tool in dna_pipeline_config.yaml if running a tumour-only cohort):
+- _GATK:CNV, MSI_Sensor_
+
+The following tools will run on tumour-only samples:
+- requires a Panel of Normals: _MuTect (v1), MuTect2 _
+- with or without a Panel of Normals (but with is preferred): _Strelka, VarDict, VarScan (SNV/INDELs only)_
+- no restrictions: _HaplotypeCaller/GenotypeGVCFs/CPSR, Manta, Delly_
