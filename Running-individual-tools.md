@@ -93,7 +93,8 @@ perl annotate_germline.pl \
 </code></pre>
 
 ### run GATK's MuTect (v1) to produce somatic SNV calls
-<pre><code># Create a panel of normals (germline calls + sequencing artefacts):
+<pre><code># Create a panel of normals (germline calls + sequencing artefacts)
+# will only run if normal samples are available
 perl mutect.pl \
 --create-panel-of-normals \
 -t /path/to/dna_pipeline_config.yaml \
@@ -104,7 +105,8 @@ perl mutect.pl \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 
-# Generate somatic SNV calls:
+# Generate somatic SNV calls
+# can be run on T/N pairs or tumour-only samples (using panel of normals)
 perl mutect.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -117,7 +119,8 @@ perl mutect.pl \
 </code></pre>
 
 ### run GATK's MuTect2 to produce somatic SNV calls
-<pre><code># Create a panel of normals (germline calls + sequencing artefacts):
+<pre><code># Create a panel of normals (germline calls + sequencing artefacts)
+# will only run if normal samples are available
 perl mutect2.pl \
 --create-panel-of-normals \
 -t /path/to/dna_pipeline_config.yaml \
@@ -128,7 +131,8 @@ perl mutect2.pl \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 
-# Generate somatic SNV and INDEL calls:
+# Generate somatic SNV and INDEL calls
+# can be run on T/N pairs or tumour-only samples (using panel of normals)
 perl mutect2.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -145,7 +149,7 @@ A few notes about Mutect2: Some samples (WGS and some WXS samples) will have exc
 ### run VarScan to produce SNV and CNA calls
 <pre><code># Run T/N pairs to generate CNA calls, plus germline and somatic SNV and INDEL calls.
 # This will create a panel of normals from the germline calls (only if not provided) and 
-# finally, will run T-only samples with germline filtering using the panel of normals:
+# finally, will run T-only samples with germline filtering using the panel of normals
 perl varscan.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -156,7 +160,8 @@ perl varscan.pl \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 
-# Use VarScan output to run Sequenza with gamma tuning for optimized SCNA calls:
+# Use VarScan output to run Sequenza with gamma tuning for optimized SCNA calls
+# will only run on T/N pairs
 perl run_sequenza_with_optimal_gamma.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -167,7 +172,8 @@ perl run_sequenza_with_optimal_gamma.pl \
 </code></pre>
 
 ### run Strelka to produce SNV and Manta SV calls
-<pre><code># Create a panel of normals (germline calls):
+<pre><code># Create a panel of normals (germline calls)
+# will only run if normal samples are available
 perl strelka.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -178,7 +184,8 @@ perl strelka.pl \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 
-# Generate somatic SNV and INDEL calls, as well as SV calls from Manta:
+# Generate somatic SNV and INDEL calls, as well as SV calls from Manta
+# can be run on T/N pairs or tumour-only samples (using panel of normals)
 perl strelka.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -191,7 +198,8 @@ perl strelka.pl \
 </code></pre>
 
 ### run SomaticSniper to produce SNV calls
-<pre><code>perl somaticsniper.pl \
+<pre><code># will only run on T/N pairs
+perl somaticsniper.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
 -o /path/to/output/directory \
@@ -206,6 +214,7 @@ SomaticSniper will **ONLY** run on tumour samples with a matched normal, and wil
 
 ### run VarDict to produce variant calls
 <pre><code># for WXS or smaller, targeted-panel datasets
+# can be run on T/N pairs or tumour-only samples (using panel of normals)
 perl vardict.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -217,6 +226,7 @@ perl vardict.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 
 # or, for WGS, will split by chromosome
+# can be run on T/N pairs or tumour-only samples (using panel of normals)
 perl vardict_wgs.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -229,7 +239,8 @@ perl vardict_wgs.pl \
 </code></pre>
 
 ### run GATK:CNV to produce somatic CNA calls
-<pre><code>perl gatk_cnv.pl \
+<pre><code># can be run on T/N pairs or tumour-only samples BUT requires at least 1 normal to estimate baseline distribution
+perl gatk_cnv.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
 -o /path/to/output/directory \
@@ -242,7 +253,8 @@ perl vardict_wgs.pl \
 GATK:CNV will **ONLY** run if at least one normal sample is provided, but will then run all provided samples (T/N and tumour-only).
 
 ### run Delly to produce SV calls
-<pre><code># Generate somatic SV calls:
+<pre><code># Generate somatic SV calls
+# can be run on T/N pairs or tumour-only samples
 perl delly.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -252,7 +264,7 @@ perl delly.pl \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 
-# Generate germline SV calls:
+# Generate germline SV calls
 perl delly.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -267,7 +279,8 @@ perl delly.pl \
 **Note**: germline SV calling by Delly has not been thoroughly tested! Please report any issues encountered.
 
 ### run Mavis to annotate Delly and Manta SV calls
-<pre><code>perl mavis.pl \
+<pre><code># can be run on T/N pairs or tumour-only samples
+perl mavis.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
 -o /path/to/output/directory \
@@ -285,7 +298,8 @@ perl delly.pl \
 Mavis will also accept fusion calls generated from RNA-Seq data (using STAR-Fusion or FusionCatcher) but the input data must be in the same format as would be output by pughlab_rnaseq_pipeline.pl
 
 ### run MSI-Sensor
-<pre><code>perl msi_sensor.pl \
+<pre><code># can be run on T/N pairs or tumour-only samples BUT requires at least 1 normal to estimate baseline distribution
+perl msi_sensor.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
 -o /path/to/output/directory \
