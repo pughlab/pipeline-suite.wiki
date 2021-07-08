@@ -81,6 +81,7 @@
   - varscan_version: 2.4.2
   - gatk_version: 3.8 (currently not yet developed for GATK v4+)
   - pon: /cluster/projects/pughlab/references/panel_of_normals/hg38/Strelka/v2.9.10/strelka_v2.9.10_hg38_panel_of_normals_20210330.vcf
+  - chromosomes (optional list of chromosomes to run over)
   - steps:
     - varscan (java mem for varscan and memory and maximum run time for slurm)
     - sequenza (memory and maximum run time for slurm)
