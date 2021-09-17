@@ -1,5 +1,30 @@
 ## DNA Pipeline
 
+### Why do my jobs keep failing?
+- make sure you are not using --dry-run
+- check the available disk space; if there is no space available, jobs cannot write to file and will then fail
+- navigate to your PROJECTNAME/logs/run_DNA_pipeline_DATE/ and run the following:
+
+<pre><code>joblist=""
+for i in */slurm/s*out; do 
+  jobid=$(basename $i | sed 's/slurm-//' | sed 's/.out//'); 
+  joblist="${joblist}${joblist:+,}$jobid"; 
+done
+
+sacct -j $joblist --format='JobID,State,JobName' -P 
+</code></pre>
+
+- from here, you can see which job specifically failed. Navigate to this tools' log directory (PROJECTNAME/TOOL/logs) and view the slurm_job_metrics.out file to see which job failed and why
+  - if any are OUT_OF_MEMORY or TIMEOUT, simply update the requested time/memory parameters in the dna_pipeline_config.yaml
+  - otherwise, if any are FAILED or CANCELLED, read the specific slurm output for that job (./*/slurm-JOBID.out)
+
+Other common reasons for failures:
+- if no jobs ran successfully, there is probably an error in your YAML files (check the whitespace!)
+- if some jobs ran successfully, it is possible that you've tried to run too many jobs at once (especially if running WGS with VarDict/NovoBreak/Pindel/Mavis) - you can only have 10000 jobs submitted at a time. In this case, you may need to run these steps 1 at a time
+- it's entirely possible that there is a bug in my code. Reach out and let me know!
+
+
+
 ### How do I run variant calling on a single chromosome?
 - Some tools allow you to specify a set of desired chromosomes within the dna_pipeline_config.yaml file; indicate the desired chromosome, and set **seq_type: wgs**
     - MuTect2, VarScan, GATK:CNV, NovoBreak (in development)
