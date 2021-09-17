@@ -39,15 +39,16 @@ perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
 -d /path/to/dna_fastq_config.yaml \
 --preprocessing \
 --variant_calling \
---create_report \
+--summarize \
 -c slurm \
+--remove \
 --dry-run { optional }
 
 # RNA
 perl pughlab_rnaseq_pipeline.pl \
 -t /path/to/rna_pipeline_config.yaml \
 -d /path/to/fastq_rna_config.yaml\
---create-report \
+--summarize \
 -c slurm \
 --remove \
 </code></pre>
