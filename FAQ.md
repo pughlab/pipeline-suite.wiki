@@ -15,7 +15,7 @@
 
 <pre><code># move from H4H to Samwise
 ssh h4huhndata1
-scp /path/to/PROJECTNAME/Report/plots/date_PROJECTNAME_ensemble_mutation_data.tsv xfer:/mnt/work1/users/home/<username>
+scp /path/to/PROJECTNAME/Report/plots/date_PROJECTNAME_ensemble_mutation_data.tsv xfer:/mnt/work1/users/home/username
 exit
 
 # from Samwise
@@ -30,7 +30,7 @@ python3 /mnt/work1/users/pughlab/bin/oncokb-annotator/MafAnnotator.py \
 
 # move it back to H4H
 ssh xfer
-scp date_PROJECTNAME_ensemble_oncokb_annotated.tsv h4huhndata1:/cluster/home/<username>
+scp date_PROJECTNAME_ensemble_oncokb_annotated.tsv h4huhndata1:/cluster/home/username
 exit
 </code></pre>
 
