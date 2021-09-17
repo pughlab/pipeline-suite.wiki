@@ -23,14 +23,14 @@ Other common reasons for failures:
 - if some jobs ran successfully, it is possible that you've tried to run too many jobs at once (especially if running WGS with VarDict/NovoBreak/Pindel/Mavis) - you can only have 10000 jobs submitted at a time. In this case, you may need to run these steps 1 at a time
 - it's entirely possible that there is a bug in my code. Reach out and let me know!
 
-
+***
 
 ### How do I run variant calling on a single chromosome?
 - Some tools allow you to specify a set of desired chromosomes within the dna_pipeline_config.yaml file; indicate the desired chromosome, and set **seq_type: wgs**
     - MuTect2, VarScan, GATK:CNV, NovoBreak (in development)
 - For any other tool, the easiest approach would be to subset your BAMs to the desired chromosome and create a new data_config.yaml file. Again, be sure to set **seq_type: wgs** within the config file.
 
-
+***
 
 ### I want to annotate my variants (SNV and INDELs) with OncoKB - how do I do this?
 - The OncoKB annotator requires internet access which means it can't be run directory on H4H. However, you can mount H4H and run it locally or transfer your mutation data to Samwise and run it there.
@@ -71,3 +71,5 @@ Rscript /path/to/pipeline-suite/scripts/report/filter_ensemble_mutations.R \
 -c /path/to/PROJECTNAME/Report/data/total_bases_covered.tsv \
 -m /path/to/PROJECTNAME/Report/data/msi_estimates.tsv
 </code></pre>
+
+***
