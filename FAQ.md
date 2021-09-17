@@ -13,12 +13,25 @@
   - Or, download the most recent version from git: [oncokb-annotator](https://github.com/oncokb/oncokb-annotator)
 - Obtain an OncoKB access key: [apiAccess](https://www.oncokb.org/apiAccess)
 
-<pre><code>python3 /path/to/oncokb-annotator/MafAnnotator.py \
+<pre><code># move from H4H to Samwise
+ssh h4huhndata1
+scp /path/to/PROJECTNAME/Report/plots/date_PROJECTNAME_ensemble_mutation_data.tsv xfer:/mnt/work1/users/home/<username>
+exit
+
+# from Samwise
+module load python3
+
+python3 /mnt/work1/users/pughlab/bin/oncokb-annotator/MafAnnotator.py \
 -t ONCOTREE_CODE \
 -b OncoKB key \
 -r reference \
--i /path/to/PROJECTNAME/Report/plots/date_PROJECTNAME_ensemble_mutation_data.tsv \
--o /path/to/PROJECTNAME/Report/plots/date_PROJECTNAME_ensemble_oncokb_annotated.tsv
+-i date_PROJECTNAME_ensemble_mutation_data.tsv \
+-o date_PROJECTNAME_ensemble_oncokb_annotated.tsv
+
+# move it back to H4H
+ssh xfer
+scp date_PROJECTNAME_ensemble_oncokb_annotated.tsv h4huhndata1:/cluster/home/<username>
+exit
 </code></pre>
 
 You can then pass this data into filter_ensemble_mutations.R to perform filtering and update the SNV landscape plot.
