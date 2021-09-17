@@ -311,7 +311,7 @@ perl msi_sensor.pl \
 
 ### summarize output and create final report
 <pre><code>perl pughlab_pipeline_auto_report.pl \
---create_report
+--create_report \
 -t /path/to/dna_pipeline_config.yaml \
 -d DATE \
 -c slurm \
