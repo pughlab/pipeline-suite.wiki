@@ -73,8 +73,9 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### create final report
+### summarize output and create final report
 <pre><code>perl pughlab_pipeline_auto_report.pl \
+--create_report \
 -t /path/to/rna_pipeline_config.yaml \
 -d DATE \
 -c slurm \
