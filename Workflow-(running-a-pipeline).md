@@ -23,7 +23,7 @@ For WXS or targeted-sequencing panels, a bed file containing target regions shou
 
 <pre><code>module load perl
 
-perl ~/git/pipeline-suite/scripts/format_interval_bed.pl \
+perl ~/git/pipeline-suite/scripts/format_intervals_bed.pl \
 -b /path/to/base/intervals.bed \
 -r /path/to/reference.fa
 </code></pre>
