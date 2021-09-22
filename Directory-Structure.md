@@ -69,7 +69,8 @@ PROJECT
   - output includes: DATE_projectname_ContEst_output.tsv (combined META and READGROUP estimates)
 - get_sequencing_metrics.pl
   - will use collect_sequencing_metrics.R to collect contamination estimates and summarize sequencing artefacts from all processed samples
-  - output includes: DATE_projectname_ContaminationEstimates.tsv and DATE_projectname_SequenceArtefacts.tsv
+  - output includes: DATE_projectname_ContaminationEstimates.tsv, DATE_projectname_AlignmentMetrics.tsv, DATE_projectname_CoverageHistogram.tsv and DATE_projectname_SequenceArtefacts.tsv
+  - optionally: DATE_projectname_WGSMetrics.tsv (WGS only)
 - get_coverage.pl
   - will use collect_coverage_output.R to collect depth of coverage metrics from all processed samples
   - output includes:
@@ -89,7 +90,7 @@ PROJECT
   - output includes:
     - DATE_projectname_germline_genotypes.tsv (position x sample matrix)
     - DATE_projectname_germline_correlation.tsv (sample x sample matrix)
-- annotate_germline.pl, mutect.pl, mutect2.pl, varscan.pl, vardict.pl, varscan.pl, somaticsniper.pl and strelka.pl
+- annotate_germline.pl, mutect.pl, mutect2.pl, varscan.pl, vardict.pl, varscan.pl, somaticsniper.pl, strelka.pl and pindel.pl
   - will use collect_snv_output.R to collect SNV/INDEL calls from all processed samples
   - output includes:
     - DATE_projectname_mutations_for_cbioportal.tsv (SNV and INDEL calls in format required by cBioportal)
@@ -114,7 +115,10 @@ PROJECT
     - DATE_projectname_mavis_output.tsv (concatenated output across samples)
     - DATE_projectname_svs_for_cbioportal.tsv (SVs in format required by cBioportal)
 - msi_sensor.pl
-  - will use collect_msi_estimates.R to collect MSI output from all samples: DATE_projectname_msi_estimates.tsv 
+  - will use collect_msi_estimates.R to collect MSI output from all samples: DATE_projectname_msi_estimates.tsv
+- ichor_cna.pl
+  - will use collect_ichorCNA_output.R to collect tumour fraction and ploidy output from all samples: DATE_projectname_ichorCNA_estimates.tsv
+  - will use collect_ichorCNA_output.R to collect per-bin copy-number values from all samples: DATE_projectname_perbin_cna_status.tsv
 
 **create_report**:
 - final Report.pdf
