@@ -73,6 +73,9 @@ The following tools require at least 1 normal sample to estimate baseline distri
 - _GATK:CNV, MSI_Sensor_
 
 The following tools will run on tumour-only samples:
-- requires a Panel of Normals: _MuTect (v1), MuTect2 _
+- requires a Panel of Normals: _MuTect (v1), MuTect2_
 - with or without a Panel of Normals (but with is preferred): _Strelka, VarDict, VarScan (SNV/INDELs only)_
-- no restrictions: _HaplotypeCaller/GenotypeGVCFs/CPSR, Manta, Delly_
+- no restrictions: _HaplotypeCaller/GenotypeGVCFs/CPSR, Manta, Delly, Pindel, SViCT, IchorCNA_
+
+IchorCNA will only run on WGS from ctDNA.
+SViCT will only run on targeted-sequencing from ctDNA.
