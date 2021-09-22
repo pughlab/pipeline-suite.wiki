@@ -9,6 +9,7 @@ The pipeline-suite runs using parameters provided in YAML format. There are two 
   - these specify common parameters, including:
     - project name
     - sequencing type (wgs, exome, rna or targeted), sequencing centre and platform
+    - is_ctdna (true or false)
     - ref_type (ie, hg19 or hg38)
     - path to desired output directory (will be created if this is the initial run)
     - paths to tool-specific reference files/directories
