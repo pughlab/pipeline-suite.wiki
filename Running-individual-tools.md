@@ -309,6 +309,58 @@ perl msi_sensor.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
+### run NovoBreak to produce somatic SV calls
+<pre><code># will only run on T/N pairs
+perl novobreak.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+NovoBreak will **ONLY** run on tumour samples with a matched normal. NovoBreak is **VERY** resource intensive. For this reason, WGS is split by chromosome pairs (to ensure inter-chromosomal events are detected).
+
+### run Pindel to produce somatic INDEL and SV calls
+<pre><code># can be run on T/N pairs or tumour-only samples
+perl pindel.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+Pindel is **VERY** resource intensive. For this reason, WGS and WXS projects are split by chromosomes (and in some cases by chromosome arms), and we will skip all telomere and centromere regions.
+
+### run SViCT to produce somatic SV calls
+<pre><code># for targeted-ctDNA cohorts only
+perl svict.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/consensus_cruncher_bam_config.yaml \
+-o /path/to/output/directory \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+### run IchorCNA to produce tumour fraction and CNA calls
+<pre><code># for WGS-ctDNA cohorts only
+perl ichor_cna.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
 ### summarize output and create final report
 <pre><code>perl pughlab_pipeline_auto_report.pl \
 --create_report \
