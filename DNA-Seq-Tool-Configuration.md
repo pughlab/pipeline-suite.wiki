@@ -110,6 +110,13 @@
     - filter (memory and maximum run time for slurm)
     - create_pon (optional; java mem for GATK and memory and maximum run time for slurm)
 
+- Pindel
+  - pindel_version: 0.2.5b8
+  - chromosomes (optional list of chromosomes to run over)
+  - steps:
+    - pindel (memory and maximum run time for slurm)
+    - convert (memory and maximum run time for slurm)
+
 - VCF2MAF
   - vcf2maf_path: /cluster/projects/pughlab/bin/vcf2maf-1.6.17/vcf2maf.pl
   - vep_path: /cluster/tools/software/centos7/vep/98
@@ -138,6 +145,27 @@
     - genotype (memory and maximum run time for slurm)
     - merge (memory and maximum run time for slurm)
     - filter (memory and maximum run time for slurm)
+
+- NovoBreak
+  - novobreak_version: 1.1
+  - chromosomes (optional list of chromosomes to run over)
+  - steps:
+    - novobreak (memory and maximum run time for slurm)
+    - ssake (memory and maximum run time for slurm)
+    - process (memory and maximum run time for slurm)
+    - merge (memory and maximum run time for slurm)
+
+- SViCT
+  - svict_version: 1.0.1
+  - steps:
+    - svict (memory and maximum run time for slurm)
+
+- ichorCNA
+  - ichor_cna_version: 0.3.2
+  - chromosomes (optional list of chromosomes to run over)
+  - steps:
+    - readcounter (memory and maximum run time for slurm)
+    - ichor_cna (memory and maximum run time for slurm)
 
 - MAVIS
   - mavis_version: 2.2.5
