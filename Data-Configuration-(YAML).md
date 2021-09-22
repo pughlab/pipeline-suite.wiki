@@ -1,5 +1,9 @@
 ### Set up data configuration file
 
+You have 2 options to produce the data config file:
+1) write the file yourself using the format described below
+2) use create_fastq_yaml.pl
+
 **Note**: create_fastq_yaml.pl requires all fastq files to be in a single, flat directory (/path/to/all/fastq/*.fastq.gz) and will attempt to link fastqs to samples by the Sample.ID provided by sample_info.txt.
 
 Prepare sample_info.txt - this is a tab-separated text file (with a header) listing Patient ID, Sample ID and Sample Type:
@@ -76,4 +80,18 @@ SMP-002:
                         fastq:
                             R1: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_LANE_NAME.R1.fastq.gz
                             R2: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_LANE_NAME.R2.fastq.gz
+</code></pre>
+
+**Note**: create_fastq_yaml.pl does not handle single-end (SE) data! To provide SE reads to the aligner, please use this format:
+
+<pre><code>---
+SMP-003:
+    SMP-003-T:
+        type: tumour
+        libraries:        
+            LIBRARY_NAME_SE:
+                runlanes:
+                    LANE_NAME:
+                        fastq:
+                            SE: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_LANE_NAME.SE.fastq.gz
 </code></pre>
