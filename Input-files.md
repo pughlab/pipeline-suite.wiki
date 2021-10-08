@@ -10,6 +10,7 @@ The pipeline-suite runs using parameters provided in YAML format. There are two 
     - project name
     - sequencing type (wgs, exome, rna or targeted), sequencing centre and platform
     - is_ctdna (true or false)
+    - hpc_group to indicate group to use for job submission (ie, slurm -A group argument)
     - ref_type (ie, hg19 or hg38)
     - path to desired output directory (will be created if this is the initial run)
     - paths to tool-specific reference files/directories
