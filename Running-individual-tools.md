@@ -1,11 +1,12 @@
-## Running individual steps
+# Running individual steps
 Sometimes, you may only want to run one or a few steps, rather than the full pipeline (ie, alignment), or you may already have BAMs (aligned elsewhere) and want to run a specific variant calling tool (ie, mutect2).
 
 **Note**: to process BAMs produced elsewhere, you MUST have the identical reference used for alignment OR be prepared to subset each BAM to contigs present in your desired reference file (ie, you can not process BAMs aligned by TGL using the hg38 reference on H4H [igenome-human/hg38]!!)
 
 In all cases, tools will write individual commands to file: `/path/to/output/directory/TOOL/logs/run_tool_step_sample/script.sh`
 
-### run BWA to align to a reference genome
+## Alignment and QC steps
+**run BWA to align to a reference genome**
 <pre><code>perl bwa.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/fastq_dna_config.yaml \
@@ -17,7 +18,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### run GATK indel realignment and base quality score recalibration
+**run GATK indel realignment and base quality score recalibration**
 <pre><code>perl gatk.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/bwa_bam_config.yaml \
@@ -29,7 +30,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### get BAM QC metrics, including coverage, contamination estimates and callable bases
+**get BAM QC metrics, including coverage, contamination estimates and callable bases**
 <pre><code>perl contest.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
@@ -58,8 +59,9 @@ perl get_coverage.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-## Variant calling steps:
-### run GATK's HaplotypeCaller to produce gvcfs
+## Variant calling steps
+### Germline SNV/INDELs
+**run GATK's HaplotypeCaller to produce gvcfs**
 <pre><code># Run HaplotypeCaller:
 perl haplotype_caller.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -92,7 +94,8 @@ perl annotate_germline.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### run GATK's MuTect (v1) to produce somatic SNV calls
+### Somatic Variants
+**run GATK's MuTect (v1) to produce somatic SNV calls**
 <pre><code># Create a panel of normals (germline calls + sequencing artefacts)
 # will only run if normal samples are available
 perl mutect.pl \
@@ -118,7 +121,7 @@ perl mutect.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### run GATK's MuTect2 to produce somatic SNV calls
+**run GATK's MuTect2 to produce somatic SNV calls**
 <pre><code># Create a panel of normals (germline calls + sequencing artefacts)
 # will only run if normal samples are available
 perl mutect2.pl \
@@ -146,7 +149,7 @@ perl mutect2.pl \
 
 A few notes about Mutect2: Some samples (WGS and some WXS samples) will have exceptionally long run times. One solution is to run Mutect2 *per-chromosome*, however this alters the statistical models applied and thus may produce a different set of variants. Currently, stringent filtering plus the final ensemble approach typically make these differences irrelevant, but it is something to be aware of.
 
-### run VarScan to produce SNV and CNA calls
+**run VarScan to produce SNV and CNA calls**
 <pre><code># Run T/N pairs to generate CNA calls, plus germline and somatic SNV and INDEL calls.
 # This will create a panel of normals from the germline calls (only if not provided) and 
 # finally, will run T-only samples with germline filtering using the panel of normals
@@ -171,7 +174,7 @@ perl run_sequenza_with_optimal_gamma.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### run Strelka to produce SNV and Manta SV calls
+**run Strelka to produce SNV and Manta SV calls**
 <pre><code># Create a panel of normals (germline calls)
 # will only run if normal samples are available
 perl strelka.pl \
@@ -197,7 +200,7 @@ perl strelka.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### run SomaticSniper to produce SNV calls
+**run SomaticSniper to produce SNV calls**
 <pre><code># will only run on T/N pairs
 perl somaticsniper.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -212,7 +215,7 @@ perl somaticsniper.pl \
 
 SomaticSniper will **ONLY** run on tumour samples with a matched normal, and will **ONLY** produce somatic SNV calls (no panel of normals will be generated for this caller). If you wish to perform additional germline filtering, you may provide a panel of normals developed elsewhere.
 
-### run VarDict to produce variant calls
+**run VarDict to produce variant calls**
 <pre><code># for WXS or smaller, targeted-panel datasets
 # can be run on T/N pairs or tumour-only samples (using panel of normals)
 perl vardict.pl \
@@ -238,7 +241,7 @@ perl vardict_wgs.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### run GATK:CNV to produce somatic CNA calls
+**run GATK:CNV to produce somatic CNA calls**
 <pre><code># can be run on T/N pairs or tumour-only samples BUT requires at least 1 normal to estimate baseline distribution
 perl gatk_cnv.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -252,7 +255,7 @@ perl gatk_cnv.pl \
 
 GATK:CNV will **ONLY** run if at least one normal sample is provided, but will then run all provided samples (T/N and tumour-only).
 
-### run Delly to produce SV calls
+**run Delly to produce SV calls**
 <pre><code># Generate somatic SV calls
 # can be run on T/N pairs or tumour-only samples
 perl delly.pl \
@@ -278,19 +281,7 @@ perl delly.pl \
 
 **Note**: germline SV calling by Delly has not been thoroughly tested! Please report any issues encountered.
 
-### run MSI-Sensor
-<pre><code># can be run on T/N pairs or tumour-only samples BUT requires at least 1 normal to estimate baseline distribution
-perl msi_sensor.pl \
--t /path/to/dna_pipeline_config.yaml \
--d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
--c slurm \
---remove \
---dry-run { if this is a dry-run } \
---no-wait { if not a dry-run and you don't want to wait around for it to finish }
-</code></pre>
-
-### run NovoBreak to produce somatic SV calls
+**run NovoBreak to produce somatic SV calls**
 <pre><code># will only run on T/N pairs
 perl novobreak.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -304,7 +295,7 @@ perl novobreak.pl \
 
 NovoBreak will **ONLY** run on tumour samples with a matched normal.
 
-### run Pindel to produce somatic INDEL and SV calls
+**run Pindel to produce somatic INDEL and SV calls**
 <pre><code># can be run on T/N pairs or tumour-only samples
 perl pindel.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -318,7 +309,7 @@ perl pindel.pl \
 
 Pindel is **VERY** resource intensive. For this reason, WGS and WXS projects are split by chromosomes (and in some cases by chromosome arms), and we will skip all telomere and centromere regions.
 
-### run SViCT to produce somatic SV calls
+**run SViCT to produce somatic SV calls**
 <pre><code># for targeted-ctDNA cohorts only
 perl svict.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -330,7 +321,7 @@ perl svict.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### run IchorCNA to produce tumour fraction and CNA calls
+**run IchorCNA to produce tumour fraction and CNA calls**
 <pre><code># for WGS-ctDNA cohorts only
 perl ichor_cna.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -342,7 +333,7 @@ perl ichor_cna.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### run Mavis to annotate Delly and Manta SV calls
+**run Mavis to annotate Delly and Manta SV calls**
 <pre><code># can be run on T/N pairs or tumour-only samples
 perl mavis.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -364,7 +355,21 @@ perl mavis.pl \
 
 Mavis will also accept fusion calls generated from RNA-Seq data (using STAR-Fusion or FusionCatcher) but the input data must be in the same format as would be output by pughlab_rnaseq_pipeline.pl
 
-### summarize output and create final report
+### Other tools
+**run MSI-Sensor**
+<pre><code># can be run on T/N pairs or tumour-only samples BUT requires at least 1 normal to estimate baseline distribution
+perl msi_sensor.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+## Summarize 
+**summarize output and create final report**
 <pre><code>perl pughlab_pipeline_auto_report.pl \
 --create_report \
 -t /path/to/dna_pipeline_config.yaml \
