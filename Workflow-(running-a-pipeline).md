@@ -38,8 +38,10 @@ perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/dna_fastq_config.yaml \
 --preprocessing \
+--qc \
 --variant_calling \
 --summarize \
+--create_report \
 -c slurm \
 --remove \
 --dry-run { optional }
