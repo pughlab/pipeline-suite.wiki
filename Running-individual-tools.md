@@ -5,7 +5,7 @@ Sometimes, you may only want to run one or a few steps, rather than the full pip
 
 In all cases, tools will write individual commands to file: `/path/to/output/directory/TOOL/logs/run_tool_step_sample/script.sh`
 
-## Alignment and QC steps
+## Pre-processing steps
 **run BWA to align to a reference genome**
 <pre><code>perl bwa.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -30,6 +30,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
+## QC steps
 **get BAM QC metrics, including coverage, contamination estimates and callable bases**
 <pre><code>perl contest.pl \
 -t /path/to/dna_pipeline_config.yaml \
@@ -149,57 +150,6 @@ perl mutect2.pl \
 
 A few notes about Mutect2: Some samples (WGS and some WXS samples) will have exceptionally long run times. One solution is to run Mutect2 *per-chromosome*, however this alters the statistical models applied and thus may produce a different set of variants. Currently, stringent filtering plus the final ensemble approach typically make these differences irrelevant, but it is something to be aware of.
 
-**run VarScan to produce SNV and CNA calls**
-<pre><code># Run T/N pairs to generate CNA calls, plus germline and somatic SNV and INDEL calls.
-# This will create a panel of normals from the germline calls (only if not provided) and 
-# finally, will run T-only samples with germline filtering using the panel of normals
-perl varscan.pl \
--t /path/to/dna_pipeline_config.yaml \
--d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
---pon /path/to/panel_of_normals.vcf { optional if not using the one created here: can also be specified in dna_pipeline_config.yaml if created elsewhere } \
--c slurm \
---remove \
---dry-run { if this is a dry-run } \
---no-wait { if not a dry-run and you don't want to wait around for it to finish }
-
-# Use VarScan output to run Sequenza with gamma tuning for optimized SCNA calls
-# will only run on T/N pairs
-perl run_sequenza_with_optimal_gamma.pl \
--t /path/to/dna_pipeline_config.yaml \
--d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
--c slurm \
---dry-run { if this is a dry-run } \
---no-wait { if not a dry-run and you don't want to wait around for it to finish }
-</code></pre>
-
-**run Strelka to produce SNV and Manta SV calls**
-<pre><code># Create a panel of normals (germline calls)
-# will only run if normal samples are available
-perl strelka.pl \
--t /path/to/dna_pipeline_config.yaml \
--d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
---create-panel-of-normals \
--c slurm \
---remove \
---dry-run { if this is a dry-run } \
---no-wait { if not a dry-run and you don't want to wait around for it to finish }
-
-# Generate somatic SNV and INDEL calls, as well as SV calls from Manta
-# can be run on T/N pairs or tumour-only samples (using panel of normals)
-perl strelka.pl \
--t /path/to/dna_pipeline_config.yaml \
--d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
---pon /path/to/panel_of_normals.vcf { optional if not using the one created here: can also be specified in dna_pipeline_config.yaml if created elsewhere } \
--c slurm \
---remove \
---dry-run { if this is a dry-run } \
---no-wait { if not a dry-run and you don't want to wait around for it to finish }
-</code></pre>
-
 **run SomaticSniper to produce SNV calls**
 <pre><code># will only run on T/N pairs
 perl somaticsniper.pl \
@@ -237,6 +187,57 @@ perl vardict_wgs.pl \
 --pon /path/to/panel_of_normals.vcf { optional if not using the one created here; can also be specified in dna_pipeline_config.yaml if created elsewhere } \
 -c slurm \
 --remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+**run Strelka to produce SNV and Manta SV calls**
+<pre><code># Create a panel of normals (germline calls)
+# will only run if normal samples are available
+perl strelka.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+--create-panel-of-normals \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+
+# Generate somatic SNV and INDEL calls, as well as SV calls from Manta
+# can be run on T/N pairs or tumour-only samples (using panel of normals)
+perl strelka.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+--pon /path/to/panel_of_normals.vcf { optional if not using the one created here: can also be specified in dna_pipeline_config.yaml if created elsewhere } \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+**run VarScan to produce SNV and CNA calls**
+<pre><code># Run T/N pairs to generate CNA calls, plus germline and somatic SNV and INDEL calls.
+# This will create a panel of normals from the germline calls (only if not provided) and 
+# finally, will run T-only samples with germline filtering using the panel of normals
+perl varscan.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+--pon /path/to/panel_of_normals.vcf { optional if not using the one created here: can also be specified in dna_pipeline_config.yaml if created elsewhere } \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+
+# Use VarScan output to run Sequenza with gamma tuning for optimized SCNA calls
+# will only run on T/N pairs
+perl run_sequenza_with_optimal_gamma.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+-c slurm \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
