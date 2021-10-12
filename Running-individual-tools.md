@@ -58,7 +58,7 @@ perl get_coverage.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-### Variant calling steps:
+## Variant calling steps:
 ### run GATK's HaplotypeCaller to produce gvcfs
 <pre><code># Run HaplotypeCaller:
 perl haplotype_caller.pl \
@@ -278,25 +278,6 @@ perl delly.pl \
 
 **Note**: germline SV calling by Delly has not been thoroughly tested! Please report any issues encountered.
 
-### run Mavis to annotate Delly and Manta SV calls
-<pre><code># can be run on T/N pairs or tumour-only samples
-perl mavis.pl \
--t /path/to/dna_pipeline_config.yaml \
--d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
---manta /path/to/strelka/directory \
---delly /path/to/delly/directory \
---rna /path/to/gatk_rnaseq_bam_config.yaml { optional if pughlab_rnaseq_pipeline.pl was run previously } \
---starfusion /path/to/starfusion/directory { optional if pughlab_rnaseq_pipeline.pl was run previously } \
---fusioncatcher /path/to/fusioncatcher/directory { optional if pughlab_rnaseq_pipeline.pl was run previously } \
--c slurm \
---remove \
---dry-run { if this is a dry-run } \
---no-wait { if not a dry-run and you don't want to wait around for it to finish }
-</code></pre>
-
-Mavis will also accept fusion calls generated from RNA-Seq data (using STAR-Fusion or FusionCatcher) but the input data must be in the same format as would be output by pughlab_rnaseq_pipeline.pl
-
 ### run MSI-Sensor
 <pre><code># can be run on T/N pairs or tumour-only samples BUT requires at least 1 normal to estimate baseline distribution
 perl msi_sensor.pl \
@@ -321,7 +302,7 @@ perl novobreak.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-NovoBreak will **ONLY** run on tumour samples with a matched normal. NovoBreak is **VERY** resource intensive. For this reason, WGS is split by chromosome pairs (to ensure inter-chromosomal events are detected).
+NovoBreak will **ONLY** run on tumour samples with a matched normal.
 
 ### run Pindel to produce somatic INDEL and SV calls
 <pre><code># can be run on T/N pairs or tumour-only samples
@@ -360,6 +341,28 @@ perl ichor_cna.pl \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
+
+### run Mavis to annotate Delly and Manta SV calls
+<pre><code># can be run on T/N pairs or tumour-only samples
+perl mavis.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+--manta /path/to/strelka/directory \
+--delly /path/to/delly/directory \
+--novobreak /path/to/novobreak/directory \
+--pindel /path/to/pindel/directory \
+--svict /path/to/svict/directory \
+--rna /path/to/gatk_rnaseq_bam_config.yaml { optional if pughlab_rnaseq_pipeline.pl was run previously } \
+--starfusion /path/to/starfusion/directory { optional if pughlab_rnaseq_pipeline.pl was run previously } \
+--fusioncatcher /path/to/fusioncatcher/directory { optional if pughlab_rnaseq_pipeline.pl was run previously } \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+Mavis will also accept fusion calls generated from RNA-Seq data (using STAR-Fusion or FusionCatcher) but the input data must be in the same format as would be output by pughlab_rnaseq_pipeline.pl
 
 ### summarize output and create final report
 <pre><code>perl pughlab_pipeline_auto_report.pl \
