@@ -31,3 +31,8 @@ All SNV calling steps run vcf2maf as a final step. VCF2MAF produces very large l
   grep -v 'WARNING' $i > $i.trim; rm $i;
 done
 </code></pre>
+
+
+### PINDEL
+Pindel produces very large log files. Once complete, please remove these files to free up space! For example
+<pre><code>rm logs/run_pindel_*/slurm/s*out</code></pre>
