@@ -7,7 +7,12 @@ Whenever possible, variant callers will generate a panel of normals to use for v
 - VarScan: germline variants as determined by VarScan's processSomatic function; only applied to tumour-only samples
 - VarDict: germline variants as determined by VarDict; only applied to tumour-only samples 
 
+MuTect, Mutect2 and Strelka will produce a PoN **ONLY** if requested (using the --create-panel-of-normals argument) and therefore need to be run twice (once using the --create-panel-of-normals argument [this will process all available normals and produce the PoN] and then again without [to process all tumour samples, using the PoN]). VarScan and VarDict however will create these automatically during the course of the pipeline (so it only needs to be run once). See this [wiki](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools) entry for more details on how to run the pipelines.
+
+
+***
+
 If desired, or, if matched normals are not available for your dataset, there are some pre-made panels available on H4H: `/cluster/projects/pughlab/references/panel_of_normals`
 
-- tool specific panels were developed using data output by this pipeline (as of July 7 2021, these all use WXS data); if you have data that you would like to add to update these, please contact sprokopec.
+- tool specific panels were developed using data output by this pipeline (both WXS and WGS options); if you have data that you would like to add to these, please contact sprokopec.
 - alternatively, a panel generated using the 1000g cohort is also available
