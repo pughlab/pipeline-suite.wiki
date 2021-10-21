@@ -54,7 +54,7 @@
   - steps:
     - mutect (java mem for GATK and memory and maximum run time for slurm)
     - filter (memory and maximum run time for slurm)
-    - create_pon (optional; java mem for GATK and memory and maximum run time for slurm)
+    - create_pon (minN for recurrence threshold; java mem for GATK and memory and maximum run time for slurm)
 
 - MuTect2
   - gatk_version: 3.8 (currently not yet developed for GATK v4+)
@@ -64,7 +64,7 @@
     - mutect (java mem for GATK and memory and maximum run time for slurm)
     - merge (memory and maximum run time for slurm)
     - filter (memory and maximum run time for slurm)
-    - create_pon (optional; java mem for GATK and memory and maximum run time for slurm)
+    - create_pon (minN for recurrence threshold; java mem for GATK and memory and maximum run time for slurm)
 
 - Strelka and Manta
   - strelka_version: 2.9.10
@@ -75,7 +75,7 @@
     - manta (memory and maximum run time for slurm)
     - strelka (memory and maximum run time for slurm)
     - filter (memory and maximum run time for slurm)
-    - create_pon (optional; java mem for GATK and memory and maximum run time for slurm)
+    - create_pon (minN for recurrence threshold; java mem for GATK and memory and maximum run time for slurm)
 
 - VarScan and Sequenza
   - varscan_version: 2.4.2
@@ -88,7 +88,7 @@
       - cancer_type_prior: all
       - ploidy_priors: /cluster/projects/pughlab/src/sequenza_wrapper/PANCAN_ASCAT_ploidy_prob.Rdata
     - filter (memory and maximum run time for slurm)
-    - create_pon (optional; java mem for GATK and memory and maximum run time for slurm)
+    - create_pon (minN for recurrence threshold; java mem for GATK and memory and maximum run time for slurm)
 
 - SomaticSniper
   - somaticsniper_version: bam-somaticsniper/1.0.5.0
@@ -108,7 +108,7 @@
     - vardict (memory and maximum run time for slurm)
     - test_somatic (memory and maximum run time for slurm)
     - filter (memory and maximum run time for slurm)
-    - create_pon (optional; java mem for GATK and memory and maximum run time for slurm)
+    - create_pon (minN for recurrence threshold; java mem for GATK and memory and maximum run time for slurm)
 
 - Pindel
   - pindel_version: 0.2.5b8
