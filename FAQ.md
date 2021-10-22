@@ -3,7 +3,8 @@
 1. Why do my jobs keep failing?
 2. How do I run variant calling on a single chromosome?
 3. I want to annotate my variants (SNV and INDELs) with OncoKB - how do I do this?
-4. I have single-end data; can pipeline-suite process this?
+4. I want to filter my structural variants against known blacklists - how can I do this?
+5. I have single-end data; can pipeline-suite process this?
 
 ### 1. Why do my jobs keep failing?
 - make sure you are not using --dry-run
@@ -79,7 +80,26 @@ Rscript /path/to/pipeline-suite/scripts/report/filter_ensemble_mutations.R \
 
 ***
 
-### 4. I have single-end data; can pipeline-suite process this?
+### 4. I want to filter my structural variants against known blacklists - how can I do this?
+- FusionAnnotator uses the CTAT_HumanFusionLib source to annotate known fusions, as well as providing annotations for known blacklists. See [here](https://github.com/FusionAnnotator/CTAT_HumanFusionLib/wiki) for more information.
+- Below is a sample command using annotations for GRCh38 and filtering fusions from all probable blacklists.
+
+<pre><code># annotate fusions using FusionAnnotator
+module load FusionAnnotator
+
+FusionAnnotator \
+--genome_lib_dir /cluster/projects/pughlab/references/STAR-Fusion/GRCh38_gencode_v31_CTAT_lib_Oct012019ctat_genome_lib_build_dir/ \
+--annotate /path/to/mavis/output/DATE_PROJECTNAME_sv_data_for_cbioportal.tsv \
+--fusion_name_col 34 \
+--full > /path/to/mavis/output/DATE_PROJECTNAME_sv_data_for_cbioportal_annotated.tsv
+
+# remove entries annotated with known blacklists
+cat DATE_PROJECTNAME_sv_data_for_cbioportal_annotated.tsv | grep -v -e 'Babiceanu' -e 'Greger' -e 'BodyMap' -e 'GTEx_recurrent_StarF2019' -e 'DGD_PARALOGS' -e 'HGNC_GENEFAM' -e 'ConjoinG' > DATE_PROJECTNAME_sv_data_for_cbioportal_annotated_filtered.tsv
+</code></pre>
+
+***
+
+### 5. I have single-end data; can pipeline-suite process this?
 - Not all tools included in this pipeline can accept single-end data (see below). To include fastqs with SE reads in the alignment step, see the instructions here: 
 [creating your fastq.yaml]( https://github.com/pughlab/pipeline-suite/wiki/Data-Configuration-(YAML))
 - For variant calling, if you have a mix of SE and PE data, note that some tools will fail when encountering SE reads. You can either run as normal and deal with errors as they come, or exclude the SE input when running these tools. If you only have SE reads, set these tools to 'run: N' in the data config to avoid errors.
