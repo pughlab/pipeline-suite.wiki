@@ -88,7 +88,7 @@ Rscript /path/to/pipeline-suite/scripts/report/filter_ensemble_mutations.R \
 module load FusionAnnotator
 
 FusionAnnotator \
---genome_lib_dir /cluster/projects/pughlab/references/STAR-Fusion/GRCh38_gencode_v31_CTAT_lib_Oct012019ctat_genome_lib_build_dir/ \
+--genome_lib_dir /cluster/projects/pughlab/references/STAR-Fusion/GRCh38_gencode_v31_CTAT_lib_Oct012019/ctat_genome_lib_build_dir/ \
 --annotate /path/to/mavis/output/DATE_PROJECTNAME_sv_data_for_cbioportal.tsv \
 --fusion_name_col 34 \
 --full > /path/to/mavis/output/DATE_PROJECTNAME_sv_data_for_cbioportal_annotated.tsv
