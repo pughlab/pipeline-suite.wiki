@@ -334,6 +334,20 @@ perl ichor_cna.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
+**run panelCN.mops to produce somatic CNA calls**
+<pre><code># only runs on targeted-panels (seq_type: targeted)
+perl panelcn_mops.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+panelCN.mops will **ONLY** run if at least one normal sample is provided, but will then run all provided samples (T/N and tumour-only).
+
 **run Mavis to annotate Delly and Manta SV calls**
 <pre><code># can be run on T/N pairs or tumour-only samples
 perl mavis.pl \
