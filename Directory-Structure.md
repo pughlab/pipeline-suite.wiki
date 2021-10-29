@@ -84,7 +84,8 @@ PROJECT
 - haplotype_caller.pl
   - will output .g.vcf files for each sample
 - genotype_gvcfs.pl
-  - will output multi-sample, variant score quality recalibrated vcf
+  - will output multi-sample, variant score quality recalibrated vcf OR hard-threshold filtered vcf
+  - will output annotated per-sample VCFs if requested (vcf2maf)
   - will run filter_germline_genotypes.pl to extract probable germline variants for each patient
   - will use collect_germline_genotypes.R to collect genotypes from all processed samples
   - output includes:
@@ -114,11 +115,15 @@ PROJECT
   - output includes:
     - DATE_projectname_mavis_output.tsv (concatenated output across samples)
     - DATE_projectname_svs_for_cbioportal.tsv (SVs in format required by cBioportal)
+    - DATE_projectname_fusion_for_cbioportal.tsv (fusion format required by cBioportal [deprecated])
 - msi_sensor.pl
   - will use collect_msi_estimates.R to collect MSI output from all samples: DATE_projectname_msi_estimates.tsv
 - ichor_cna.pl
   - will use collect_ichorCNA_output.R to collect tumour fraction and ploidy output from all samples: DATE_projectname_ichorCNA_estimates.tsv
   - will use collect_ichorCNA_output.R to collect per-bin copy-number values from all samples: DATE_projectname_perbin_cna_status.tsv
+- panelcn_mops.pl
+  - will use collect_panelCN_mops_output.R to collect all output (long format) from all samples: DATE_projectname_panelCN.mops_output.tsv
+  - will use collect_panelCN_mops_output.R to collect normalized read counts and copy-number values from all samples (wide format): DATE_projectname_panelCN.mops_cna_matrix.tsv, DATE_projectname_panelCN.mops_normalized_readcounts.tsv
 
 **create_report**:
 - final Report.pdf
