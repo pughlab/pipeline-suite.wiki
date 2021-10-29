@@ -160,6 +160,12 @@
   - steps:
     - svict (memory and maximum run time for slurm)
 
+- panelCN.mops
+  - panelcnmops_version: 1.14.0
+  - steps:
+    - cn_mops (memory and maximum run time for slurm)
+    - run_cohort (Y/N; should samples be processed as full cohort (in addition to running separately))
+
 - ichorCNA
   - ichor_cna_version: 0.3.2
   - chromosomes (optional list of chromosomes to run over)
