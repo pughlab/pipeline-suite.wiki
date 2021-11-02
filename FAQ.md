@@ -3,8 +3,9 @@
 1. Why do my jobs keep failing?
 2. How do I run variant calling on a single chromosome?
 3. I want to annotate my variants (SNV and INDELs) with OncoKB - how do I do this?
-4. I want to filter my structural variants against known blacklists - how can I do this?
-5. I have single-end data; can pipeline-suite process this?
+4. How can I run MutSigCV on my variant calls?
+5. I want to filter my structural variants against known blacklists - how can I do this?
+6. I have single-end data; can pipeline-suite process this?
 
 ### 1. Why do my jobs keep failing?
 - make sure you are not using --dry-run
@@ -79,8 +80,25 @@ Rscript /path/to/pipeline-suite/scripts/report/filter_ensemble_mutations.R \
 </code></pre>
 
 ***
+### 4. How can I run MutSigCV on my variant calls?
+- MutSigCV is a tool that identifies genes that are significantly mutated in cancer genomes, using a model with mutational covariates
+- Input is a maf file containing SNVs and/or INDELs (ie, the ensemble_mutation_data.tsv file produced by the --summarize function)
+- Below is a sample command using annotations for hg38:
 
-### 4. I want to filter my structural variants against known blacklists - how can I do this?
+<pre><code># find significantly mutated genes using MutSigCV
+module load MutSigCV/1.4
+
+sh /cluster/tools/software/MutSigCV/1.4/run_MutSigCV.sh /cluster/tools/software/MCR/8.1/v81 \
+/path/to/ensemble_mutation_data.tsv \
+/cluster/projects/pughlab/references/MutSigCV/exome_full192.coverage.txt \
+/cluster/projects/pughlab/references/MutSigCV/gene.covariates.txt \
+/path/to/some/output/directory/OUTPUT_STEM \
+/cluster/projects/pughlab/references/MutSigCV/chr_files_hg38
+</code></pre>
+
+***
+
+### 5. I want to filter my structural variants against known blacklists - how can I do this?
 - FusionAnnotator uses the CTAT_HumanFusionLib source to annotate known fusions, as well as providing annotations for known blacklists. See [here](https://github.com/FusionAnnotator/CTAT_HumanFusionLib/wiki) for more information.
 - Below is a sample command using annotations for GRCh38 and filtering fusions from all probable blacklists.
 
@@ -99,7 +117,7 @@ cat DATE_PROJECTNAME_sv_data_for_cbioportal_annotated.tsv | grep -v -e 'Babicean
 
 ***
 
-### 5. I have single-end data; can pipeline-suite process this?
+### 6. I have single-end data; can pipeline-suite process this?
 - Not all tools included in this pipeline can accept single-end data (see below). To include fastqs with SE reads in the alignment step, see the instructions here: 
 [creating your fastq.yaml]( https://github.com/pughlab/pipeline-suite/wiki/Data-Configuration-(YAML))
 - For variant calling, if you have a mix of SE and PE data, note that some tools will fail when encountering SE reads. You can either run as normal and deal with errors as they come, or exclude the SE input when running these tools. If you only have SE reads, set these tools to 'run: N' in the data config to avoid errors.
