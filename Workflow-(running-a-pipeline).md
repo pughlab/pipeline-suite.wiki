@@ -72,7 +72,7 @@ The following tools will only run on T/N pairs:
 - _SomaticSniper, Sequenza, NovoBreak_ (set run: N for each of these tools in dna_pipeline_config.yaml if running a tumour-only cohort)
 
 The following tools require at least 1 normal sample to estimate baseline distribution (set run: N for each of these tool in dna_pipeline_config.yaml if running a tumour-only cohort):
-- _GATK:CNV, MSI_Sensor_
+- _GATK:CNV, MSI_Sensor, panelCN.mops_
 
 The following tools will run on tumour-only samples:
 - requires a Panel of Normals: _MuTect (v1), MuTect2_
