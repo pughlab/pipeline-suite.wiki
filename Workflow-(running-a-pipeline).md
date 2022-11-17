@@ -33,7 +33,7 @@ Make sure you have write permissions on the directory containing the intervals b
 4. Run DNA (or RNA) pipeline
 <pre><code>module load perl
 
-# DNA
+# DNA (full)
 perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/dna_fastq_config.yaml \
@@ -42,6 +42,39 @@ perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
 --variant_calling \
 --summarize \
 --create_report \
+-c slurm \
+--remove \
+--dry-run { optional }
+
+# DNA (sequential)
+perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/dna_fastq_config.yaml \
+--preprocessing \
+-c slurm \
+--remove \
+--dry-run { optional }
+
+perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/dna_gatk_bam_config.yaml \
+--qc \
+-c slurm \
+--remove \
+--dry-run { optional }
+
+perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/dna_gatk_bam_config.yaml \
+--variant_calling \
+-c slurm \
+--remove \
+--dry-run { optional }
+
+perl ~/git/pipeline-suite/pughlab_dnaseq_pipeline.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/dna_gatk_bam_config.yaml \
+--summarize \
 -c slurm \
 --remove \
 --dry-run { optional }
@@ -79,5 +112,5 @@ The following tools will run on tumour-only samples:
 - with or without a Panel of Normals (but with is preferred): _Strelka, VarDict, VarScan (SNV/INDELs only)_
 - no restrictions: _HaplotypeCaller/GenotypeGVCFs/CPSR, Manta, Delly, Pindel, SViCT, IchorCNA_
 
-IchorCNA will only run on WGS from ctDNA.
+IchorCNA will only run for WGS projects.
 SViCT will only run on targeted-sequencing from ctDNA.
