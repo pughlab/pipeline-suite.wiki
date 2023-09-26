@@ -15,11 +15,11 @@ https://CRAN.R-project.org/package=BoutrosLab.plotting.general
 ## Overview
 DNA Pipeline
 
-![](https://github.com/pughlab/pipeline-suite/blob/master/pughlab_pipeline_suite.png)
+![](https://github.com/pughlab/pipeline-suite/blob/master/data/pughlab_pipeline_suite.png)
 
 RNA Pipeline
 
-![](https://github.com/pughlab/pipeline-suite/blob/master/pughlab_rna_pipeline_suite.png)
+![](https://github.com/pughlab/pipeline-suite/blob/master/data/pughlab_rna_pipeline_suite.png)
 
 ## Table of contents
 1) [Input file format](https://github.com/pughlab/pipeline-suite/wiki/Input-files)
