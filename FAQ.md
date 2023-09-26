@@ -6,6 +6,7 @@
 4. How can I run MutSigCV on my variant calls?
 5. I want to filter my structural variants against known blacklists - how can I do this?
 6. I have single-end data; can pipeline-suite process this?
+7. How can I run germline (normal-only) samples?
 
 ### 1. Why do my jobs keep failing?
 - make sure you are not using --dry-run
@@ -125,3 +126,30 @@ cat DATE_PROJECTNAME_sv_data_for_cbioportal_annotated.tsv | grep -v -e 'Babicean
   - Manta/Strelka (require paired-end reads)
 
 ***
+
+### 7. How can I run germline (normal-only) samples?
+- use pughlab_dnaseq_germline_pipeline.pl instead of pughlab_dnaseq_pipeline.pl
+- preprocessing will still run BWA and GATK's indel realignment and BQSR
+- qc will still run the coverage.pl and get_sequencing_metrics.pl steps
+- variant_calling will still run where possible:
+  - HaplotypeCaller/GenotypeGVCFs/CPSR for germline variant detection
+  - MuTect, MuTect2 will run using artefactdetection (ie, used for PoN creation)
+  - Strelka, VarScan and VarDict will run in single-sample mode
+  - Manta and SViCT will run in single-sample mode
+  - Delly and GATK:CNV will run in germline-detection mode
+- summarize and create report steps may not work (development in progress!)
+
+<pre><code>module load perl
+
+perl ~/git/pipeline-suite/pughlab_dnaseq_germline_pipeline.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/dna_fastq_config.yaml \
+--preprocessing \
+--qc \
+--variant_calling \
+--summarize \
+--create_report \
+-c slurm \
+--remove \
+--dry-run { optional }
+</code></pre>
