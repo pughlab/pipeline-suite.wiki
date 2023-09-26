@@ -1,3 +1,16 @@
+### How to run on H4H:
+
+<pre><code>module load perl
+
+perl /path/to/pughlab_fragmentomics_pipeline.pl \
+-t /path/to/fragmentomics_pipeline_config.yaml \
+-d /path/to/fragmentomics_data_config.yaml \
+-o /path/to/output/directory \
+-c slurm \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
 ### Directory Structure
 ```
 PROJECT
