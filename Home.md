@@ -31,5 +31,6 @@ RNA Pipeline
 4) RNA Pipeline
     1) [Running individual tools](https://github.com/pughlab/pipeline-suite/wiki/Running-individual-tools-(RNA))
     2) [Pipeline Output](https://github.com/pughlab/pipeline-suite/wiki/Directory-Structure-(RNA))
-5) [Tips for saving space](https://github.com/pughlab/pipeline-suite/wiki/Tips-for-saving-space)
-6) [FAQ](https://github.com/pughlab/pipeline-suite/wiki/FAQ)
+5) [Fragmentomics Pipeline]
+6) [Tips for saving space](https://github.com/pughlab/pipeline-suite/wiki/Tips-for-saving-space)
+7) [FAQ](https://github.com/pughlab/pipeline-suite/wiki/FAQ)
