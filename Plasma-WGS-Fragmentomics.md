@@ -1,3 +1,7 @@
+### Overview
+
+![](https://github.com/pughlab/pipeline-suite/blob/master/data/pughlab_fragmentomics.png)
+
 ### How to run on H4H:
 
 <pre><code>module load perl
