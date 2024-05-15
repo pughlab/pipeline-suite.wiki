@@ -1,9 +1,37 @@
-### Set up data configuration file
+## Set up data configuration file
 
-You have 2 options to produce the data config file:
-1) write the file yourself using the format described below
-2) use create_fastq_yaml.pl
+You have 3 options to produce the data config file:
+1) use create_data_yaml__tgl.R (if filenames are in a specific format [ie, from TGL])
+2) use create_fastq_yaml.pl (if filenames are variable but contain the sample ID)
+3) write the file yourself using the format described below (can be tedious!)
 
+### 1) using create_data_yaml__tgl.R
+If your fastq files come from TGL, they should follow the following format:
+`TGL01_0001_Ov_P_PE_420_EX_210220_A00469_0160_BAVYWVDTXY_1_CTGATCGT-GCGCATAT_R1.fastq.gz`
+
+This function will split the filename to extract patient ID, sample ID, sample type, library and lane IDs:
+* patient ID: TGL01_0001
+* sample ID: TGL01_0001_Ov_P
+* sample type: P [where R is interpreted to be reference and anything else is tumour]
+* library ID: TGL01_0001_Ov_P_PE_420_EX
+* lane ID: 210220_A00469_0160_BAVYWVDTXY_1
+
+This can also be used to create a yaml for BAM files if you already have these:
+`TGL01_0001_Ov_P_WG_EXTERNALID.filter.deduped.recalibrated.bam`
+* patient ID: TGL01_0001
+* sample ID: TGL01_0001_Ov_P
+* sample type: P [where R is interpreted to be reference and anything else is tumour]
+
+Create the YAML file:
+<pre><code>module load R
+
+Rscript /path/to/pipeline_suite/scripts/create_data_yaml__tgl.R \
+-d /path/to/fastq/directory \
+-o /path/to/output_fastq_config.yaml \
+-t fastq { or bam }
+</code></pre>
+
+### 2) create_fastq_yaml.pl
 **Note**: create_fastq_yaml.pl requires all fastq files to be in a single, flat directory (/path/to/all/fastq/*.fastq.gz) and will attempt to link fastqs to samples by the Sample.ID provided by sample_info.txt.
 
 Prepare sample_info.txt - this is a tab-separated text file (with a header) listing Patient ID, Sample ID and Sample Type:
@@ -31,7 +59,7 @@ perl /path/to/pipeline_suite/scripts/create_fastq_yaml.pl \
 -i /path/to/sample_info.txt
 </code></pre>
 
-Final output:
+### Example output:
 <pre><code>---
 TGL01_0001:
     TGL01_0001_Ov_P:
@@ -67,10 +95,14 @@ SMP-002:
         libraries:
             LIBRARY_NAME:
                 runlanes:
-                    LANE_NAME:
+                    L001:
                         fastq:
-                            R1: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_LANE_NAME.R1.fastq.gz
-                            R2: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_LANE_NAME.R2.fastq.gz
+                            R1: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_L001.R1.fastq.gz
+                            R2: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_L001.R2.fastq.gz
+                    L002:
+                        fastq:
+                            R1: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_L002.R1.fastq.gz
+                            R2: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_L002.R2.fastq.gz
     SMP-002-N:
         type: normal
         libraries:
@@ -82,7 +114,7 @@ SMP-002:
                             R2: /cluster/projects/pughlab/data/PROJECTNAME/EXOME/SAMPLE_ID_LANE_NAME.R2.fastq.gz
 </code></pre>
 
-**Note**: create_fastq_yaml.pl does not handle single-end (SE) data! To provide SE reads to the aligner, please use this format:
+**Note**: these functions do not handle single-end (SE) data! To provide SE reads to the aligner, please use this format:
 
 <pre><code>---
 SMP-003:
