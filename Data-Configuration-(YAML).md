@@ -1,11 +1,9 @@
-## Set up data configuration file
-
 You have 3 options to produce the data config file:
 1) use create_data_yaml__tgl.R (if filenames are in a specific format [ie, from TGL])
 2) use create_fastq_yaml.pl (if filenames are variable but contain the sample ID)
 3) write the file yourself using the format described below (can be tedious!)
 
-### 1) using create_data_yaml__tgl.R
+## 1) using create_data_yaml__tgl.R
 If your fastq files come from TGL, they should follow the following format:
 `TGL01_0001_Ov_P_PE_420_EX_210220_A00469_0160_BAVYWVDTXY_1_CTGATCGT-GCGCATAT_R1.fastq.gz`
 
@@ -31,7 +29,7 @@ Rscript /path/to/pipeline_suite/scripts/create_data_yaml__tgl.R \
 -t fastq { or bam }
 </code></pre>
 
-### 2) create_fastq_yaml.pl
+## 2) create_fastq_yaml.pl
 **Note**: create_fastq_yaml.pl requires all fastq files to be in a single, flat directory (/path/to/all/fastq/*.fastq.gz) and will attempt to link fastqs to samples by the Sample.ID provided by sample_info.txt.
 
 Prepare sample_info.txt - this is a tab-separated text file (with a header) listing Patient ID, Sample ID and Sample Type:
@@ -59,7 +57,7 @@ perl /path/to/pipeline_suite/scripts/create_fastq_yaml.pl \
 -i /path/to/sample_info.txt
 </code></pre>
 
-### Example output:
+## Example output:
 <pre><code>---
 TGL01_0001:
     TGL01_0001_Ov_P:
