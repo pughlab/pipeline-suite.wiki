@@ -58,12 +58,16 @@ PROJECT
 ### Final outputs
 
 **preprocessing**:
+- collect_fastqc_metrics.pl
+  - will output merged metrics from each fastq file (total sequences, sequence length, gc content)
 - bwa.pl
   - will output merged (duplicate-marked), sorted, bwa-aligned BAMs and
   - bwa_bam_config.yaml for use with gatk.pl
 - gatk.pl
   - will output indel-realigned, base-quality score recalibrated BAMs and
   - gatk_bam_config.yaml for use with downstream scripts
+
+**qc**:
 - contest.pl
   - will use collect_contest_output.R to collect contamination estimates from all processed samples
   - output includes: DATE_projectname_ContEst_output.tsv (combined META and READGROUP estimates)
@@ -91,7 +95,7 @@ PROJECT
   - output includes:
     - DATE_projectname_germline_genotypes.tsv (position x sample matrix)
     - DATE_projectname_germline_correlation.tsv (sample x sample matrix)
-- annotate_germline.pl, mutect.pl, mutect2.pl, varscan.pl, vardict.pl, varscan.pl, somaticsniper.pl, strelka.pl and pindel.pl
+- annotate_germline.pl, mutect.pl, mutect2.pl, varscan.pl, vardict.pl, somaticsniper.pl, strelka.pl and pindel.pl
   - will use collect_snv_output.R to collect SNV/INDEL calls from all processed samples
   - output includes:
     - DATE_projectname_mutations_for_cbioportal.tsv (SNV and INDEL calls in format required by cBioportal)
@@ -110,25 +114,33 @@ PROJECT
     - DATE_projectname_gatk_ratio_gene_matrix.tsv (log2(depth.ratio); gene x patient matrix; a gene is considered to have a CNA if >20 bases overlap with a discovered segment)
     - DATE_projectname_gatk_cnv_for_gistic.tsv (log2(depth.ratio) for input to GISTIC2.0)
     - DATE_projectname_gatk_cnv_for_cbioportal.tsv (log2(depth.ratio) formatted for cbioportal)
-- mavis.pl
-  - will use collect_mavis_output.R to collect SV calls from all samples
-  - output includes:
-    - DATE_projectname_mavis_output.tsv (concatenated output across samples)
-    - DATE_projectname_svs_for_cbioportal.tsv (SVs in format required by cBioportal)
-    - DATE_projectname_fusion_for_cbioportal.tsv (fusion format required by cBioportal [deprecated])
-- msi_sensor.pl
-  - will use collect_msi_estimates.R to collect MSI output from all samples: DATE_projectname_msi_estimates.tsv
+- ascat.pl
+  - will use collect_ascat_output.R to collect SCNV calls from all processed samples:
+    - DATE_projectname_ascat_purity_ploidy.tsv (tumour fraction and ploidy output from all samples)
+    - DATE_projectname_ascat_cna_gene_matrix.tsv (thresholded CN status; gene x patient matrix)
+    - DATE_projectname_ascat_ratio_gene_matrix.tsv (log2(depth.ratio); gene x patient matrix)
 - ichor_cna.pl
   - will use collect_ichorCNA_output.R to collect tumour fraction and ploidy output from all samples: DATE_projectname_ichorCNA_estimates.tsv
   - will use collect_ichorCNA_output.R to collect per-bin copy-number values from all samples: DATE_projectname_perbin_cna_status.tsv
 - panelcn_mops.pl
   - will use collect_panelCN_mops_output.R to collect all output (long format) from all samples: DATE_projectname_panelCN.mops_output.tsv
   - will use collect_panelCN_mops_output.R to collect normalized read counts and copy-number values from all samples (wide format): DATE_projectname_panelCN.mops_cna_matrix.tsv, DATE_projectname_panelCN.mops_normalized_readcounts.tsv
+- delly.pl, manta.pl, novobreak.pl, svict.pl and mavis.pl
+  - will use collect_mavis_output.R to collect SV calls from all samples
+  - output includes:
+    - DATE_projectname_mavis_output.tsv (concatenated output across samples)
+    - DATE_projectname_svs_for_cbioportal.tsv (SVs in format required by cBioportal)
+- msi_sensor.pl
+  - will use collect_msi_estimates.R to collect MSI output from all samples: DATE_projectname_msi_estimates.tsv
+
+
+**summarize**:
+- ensemble mutation calls: DATE_projectname_ensemble_mutation_data.tsv
+- visualizations for:
+  - qc (summary plots and concerns for manual review)
+  - mutation landscape plots for SNV (somatic and germline), SV (somatic and germline [if available]) and SCNAs
+  - mutation signature plots (single-base substitutions, HRD)
+  - detailed methods (methods.tex)
 
 **create_report**:
 - final Report.pdf
-- plots directory containing:
-  - qc summary plots and concerns for manual review (qc_concerns.tex)
-  - ensemble mutation calls: DATE_projectname_ensemble_mutation_data.tsv
-  - mutation landscape plots for SNV (somatic and germline), SV (somatic and germline [if available]) and SCNAs
-  - detailed methods (methods.tex)
