@@ -59,13 +59,20 @@ PROJECT
     - DATE_projectname_star-fusion_output_long.tsv (concatenated output)
     - DATE_projectname_star-fusion_output_wide.tsv (fusion x sample matrix)
     - DATE_projectname_star-fusion_for_cbioportal.tsv (SVs in format required by cBioportal)
+- arriba.pl
+  - will use collect_arriba_output.R to collect fusions from all processed samples
+  - output includes:
+    - DATE_projectname_arriba_output_long.tsv (concatenated output)
+    - DATE_projectname_arriba_output_wide.tsv (fusion x sample matrix)
+    - DATE_projectname_arriba_for_cbioportal.tsv (SVs in format required by cBioportal)
+    - DATE_projectname_arriba_viral_counts.tsv (species x sample matrix)
 - fusioncatcher.pl
   - will use collect_fusioncatcher_output.R to collect fusions from all processed samples
   - output includes:
     - DATE_projectname_fusioncatcher_output_long.tsv (concatenated output)
     - DATE_projectname_fusioncatcher_output_wide.tsv (fusion x sample matrix)
     - DATE_projectname_fusioncatcher_for_cbioportal.tsv (SVs in format required by cBioportal)
-    - DATE_projectname_fusioncatcher_viral_counts.tsv (species x sampel matrix)
+    - DATE_projectname_fusioncatcher_viral_counts.tsv (species x sample matrix)
 - haplotype_caller.pl
   - will use collect_snv_output.R to collect high-confidence SNV calls from all processed samples
   - output includes:
