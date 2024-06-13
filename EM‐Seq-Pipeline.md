@@ -65,12 +65,11 @@ PROJECT
 ├── MethylDackel
 │   ├── logs
 │   ├── SAMPLE1
-│   │   ├── SMP-001-N
-│   │   └── SMP-001-T
+│   │   ├── mbias (contains plots with recommended trimming parameters)
+│   │   └── per-site bedGraph files
 │   └── SMP-002
-│       ├── SMP-002-N
-│       ├── SMP-002-T1
-│       └── SMP-002-T2
+│   │   ├── mbias (contains plots with recommended trimming parameters)
+│   │   └── per-site bedGraph files
 └── logs
     └── run_DNA_pipeline_timestamp
         ├── pughlab_dna_pipeline__run_bwa
