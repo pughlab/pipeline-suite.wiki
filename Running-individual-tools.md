@@ -10,7 +10,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 <pre><code>perl bwa.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/fastq_dna_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/BWA \
 -b /path/to/output/bam.yaml \
 -c slurm \
 --remove \
@@ -18,11 +18,11 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-**run GATK indel realignment and base quality score recalibration**
+**once BWA has finished, run GATK indel realignment and base quality score recalibration**
 <pre><code>perl gatk.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/bwa_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/GATK \
 -b /path/to/output/bam.yaml \
 -c slurm \
 --remove \
@@ -31,11 +31,11 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 </code></pre>
 
 ## QC steps
-**get BAM QC metrics, including coverage, contamination estimates and callable bases**
+**once GATK has finished, get BAM QC metrics, including coverage, contamination estimates and callable bases**
 <pre><code>perl contest.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/BAMQC/ContEst \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -44,7 +44,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 perl get_sequencing_metrics.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/BAMQC/SequenceMetrics \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -53,7 +53,7 @@ perl get_sequencing_metrics.pl \
 perl get_coverage.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/BAMQC/Coverage \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -63,32 +63,36 @@ perl get_coverage.pl \
 ## Variant calling steps
 ### Germline SNV/INDELs
 **run GATK's HaplotypeCaller to produce gvcfs**
-<pre><code># Run HaplotypeCaller:
+<pre><code>
 perl haplotype_caller.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/HaplotypeCaller \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
 
-# Combine and Genotype GVCFs:
+**once HaplotypeCaller has finished, run variant recalibration**
+<pre><code>
 perl genotype_gvcfs.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/HaplotypeCaller \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
 
-# Annotate and Filter using CPSR:
+**once recalibration is complete, annotate and filter using CPSR**
+<pre><code>
 perl annotate_germline.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--i /path/to/genotype_gvcfs/final/output/directory \
--o /path/to/output/directory \
+-i /path/to/output/directory/HaplotypeCaller/cohort \
+-o /path/to/output/directory/HaplotypeCaller \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -103,7 +107,7 @@ perl mutect.pl \
 --create-panel-of-normals \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/MuTect \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -114,7 +118,7 @@ perl mutect.pl \
 perl mutect.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/MuTect \
 --pon /path/to/panel_of_normals.vcf { optional if not using the one created here: can also be specified in dna_pipeline_config.yaml if created elsewhere } \
 -c slurm \
 --remove \
@@ -129,7 +133,7 @@ perl mutect2.pl \
 --create-panel-of-normals \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/MuTect2 \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -140,7 +144,7 @@ perl mutect2.pl \
 perl mutect2.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/MuTect2 \
 --pon /path/to/panel_of_normals.vcf { optional if not using the one created here: can also be specified in dna_pipeline_config.yaml if created elsewhere } \
 -c slurm \
 --remove \
@@ -155,7 +159,7 @@ A few notes about Mutect2: Some samples (WGS and some WXS samples) will have exc
 perl somaticsniper.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/SomaticSniper \
 --pon /path/to/panel_of_normals.vcf { optional; can also be specified in dna_pipeline_config.yaml if created elsewhere } \
 -c slurm \
 --remove \
@@ -171,7 +175,7 @@ SomaticSniper will **ONLY** run on tumour samples with a matched normal, and wil
 perl vardict.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/VarDict \
 --pon /path/to/panel_of_normals.vcf { optional if not using the one created here; can also be specified in dna_pipeline_config.yaml if created elsewhere } \
 -c slurm \
 --remove \
@@ -183,7 +187,7 @@ perl vardict.pl \
 perl vardict_wgs.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/VarDict \
 --pon /path/to/panel_of_normals.vcf { optional if not using the one created here; can also be specified in dna_pipeline_config.yaml if created elsewhere } \
 -c slurm \
 --remove \
@@ -191,25 +195,36 @@ perl vardict_wgs.pl \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-**run Strelka to produce SNV and Manta SV calls**
-<pre><code># Create a panel of normals (germline calls)
+**run Manta to find candidate Indels (required for Strelka somatic variant detection)**
+<pre><code># run Manta
+perl manta.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory/Manta \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+
+# run Strelka to create a panel of normals (germline calls)
 # will only run if normal samples are available
 perl strelka.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/Strelka \
 --create-panel-of-normals \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 
-# Generate somatic SNV and INDEL calls, as well as SV calls from Manta
+# run Strelka to produce somatic variant calls
 # can be run on T/N pairs or tumour-only samples (using panel of normals)
 perl strelka.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-m /path/to/output/directory/Manta \
+-o /path/to/output/directory/Strelka \
 --pon /path/to/panel_of_normals.vcf { optional if not using the one created here: can also be specified in dna_pipeline_config.yaml if created elsewhere } \
 -c slurm \
 --remove \
@@ -224,7 +239,7 @@ perl strelka.pl \
 perl varscan.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/VarScan \
 --pon /path/to/panel_of_normals.vcf { optional if not using the one created here: can also be specified in dna_pipeline_config.yaml if created elsewhere } \
 -c slurm \
 --remove \
@@ -236,18 +251,29 @@ perl varscan.pl \
 perl run_sequenza_with_optimal_gamma.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/VarScan \
 -c slurm \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
-**run GATK:CNV to produce somatic CNA calls**
-<pre><code># can be run on T/N pairs or tumour-only samples BUT requires at least 1 normal to estimate baseline distribution
+**run GATK:CNV to produce CNA calls**
+<pre><code># Generate somatic CNV calls
+# can be run on T/N pairs or tumour-only samples BUT requires at least 1 normal to estimate baseline distribution
 perl gatk_cnv.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/GATK_CNV \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+
+# Generate germline CNA calls
+perl gatk_gcnv.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory/GATK_CNV \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -262,7 +288,7 @@ GATK:CNV will **ONLY** run if at least one normal sample is provided, but will t
 perl delly.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/Delly \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -272,7 +298,7 @@ perl delly.pl \
 perl delly.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/Delly \
 --germline \
 -c slurm \
 --remove \
@@ -287,7 +313,7 @@ perl delly.pl \
 perl novobreak.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/NovoBreak \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -301,7 +327,7 @@ NovoBreak will **ONLY** run on tumour samples with a matched normal.
 perl pindel.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/Pindel \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -314,20 +340,34 @@ Pindel is **VERY** resource intensive. For this reason, WGS and WXS projects are
 <pre><code># for targeted-ctDNA cohorts only
 perl svict.pl \
 -t /path/to/dna_pipeline_config.yaml \
--d /path/to/consensus_cruncher_bam_config.yaml \
--o /path/to/output/directory \
+-d /path/to/bam_config.yaml \
+-o /path/to/output/directory/SViCT \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
 </code></pre>
 
+**run ASCAT to produce tumour fraction and CNA calls**
+<pre><code># will only run on T/N pairs
+perl ascat.pl \
+-t /path/to/dna_pipeline_config.yaml \
+-d /path/to/gatk_bam_config.yaml \
+-o /path/to/output/directory/ASCAT \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+ASCAT will **ONLY** run on tumour samples with a matched normal.
+
 **run IchorCNA to produce tumour fraction and CNA calls**
-<pre><code># for WGS-ctDNA cohorts only
+<pre><code>
 perl ichor_cna.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/IchorCNA \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -339,7 +379,7 @@ perl ichor_cna.pl \
 perl panelcn_mops.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/panelCNmops \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -352,14 +392,15 @@ panelCN.mops will **ONLY** run if at least one normal sample is provided, but wi
 <pre><code># can be run on T/N pairs or tumour-only samples
 perl mavis.pl \
 -t /path/to/dna_pipeline_config.yaml \
--d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-d /path/to/dna_gatk_bam_config.yaml \
+-o /path/to/output/directory/Mavis \
 --manta /path/to/strelka/directory \
 --delly /path/to/delly/directory \
 --novobreak /path/to/novobreak/directory \
 --pindel /path/to/pindel/directory \
 --svict /path/to/svict/directory \
 --rna /path/to/gatk_rnaseq_bam_config.yaml { optional if pughlab_rnaseq_pipeline.pl was run previously } \
+--arriba /path/to/arriba/directory { optional if pughlab_rnaseq_pipeline.pl was run previously } \
 --starfusion /path/to/starfusion/directory { optional if pughlab_rnaseq_pipeline.pl was run previously } \
 --fusioncatcher /path/to/fusioncatcher/directory { optional if pughlab_rnaseq_pipeline.pl was run previously } \
 -c slurm \
@@ -376,7 +417,7 @@ Mavis will also accept fusion calls generated from RNA-Seq data (using STAR-Fusi
 perl msi_sensor.pl \
 -t /path/to/dna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/MSI \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -386,9 +427,9 @@ perl msi_sensor.pl \
 ## Summarize 
 **summarize output and create final report**
 <pre><code>perl pughlab_pipeline_auto_report.pl \
---create_report \
 -t /path/to/dna_pipeline_config.yaml \
--d DATE \
+-d /path/to/gatk_bam_config.yaml \
+--create_report \
 -c slurm \
 --dry-run { if this is a dry-run; NOTE that this will fail if the above pipeline has not completed } \
 --no-wait { if not a dry-run and you don't want to wait around for it to finish }
