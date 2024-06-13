@@ -1,6 +1,6 @@
 ### Overview
 
-schematic to go here
+![](https://github.com/pughlab/pipeline-suite/blob/master/data/pughlab_emseq_pipeline.png)
 
 ### Requirements:
 * Adapter trimming is performed using trim_galore (for targeted panels) or fastq (for WG).
