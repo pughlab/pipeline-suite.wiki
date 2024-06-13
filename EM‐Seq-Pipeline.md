@@ -11,7 +11,7 @@ schematic to go here
 * MethylDackel is used to estimate methylation at each CpG site: https://github.com/dpryan79/MethylDackel
   * NOTE on MethylDackel: MethylDackel has two steps
     1) mbias (to evaluate bias as the ends of reads and recommend trimming parameters): Pipeline-suite will run this, however there is no way to programmatically collect the recommended parameters therefore it is up to the user to check these and implement if necessary
-    2) extract (to extract the per-site methylation metrics)
+    2) extract (to extract the per-site methylation metrics): if you want to apply the recommended mbias parameters (formatted as --OT A,B,C,D --OB E,F,G,H to indicate that positions from A through B (E-F for OB) on read #1 and C through D (G-H for OB) on read #2 should be included). Note that there is a bug in the version currently available on H4H that doesn't allow 0's in these parameters [change these to either 1 or 150 (or whatever your read length is)]
 
 ### How to run on H4H:
 
