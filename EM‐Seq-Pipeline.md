@@ -9,6 +9,9 @@ schematic to go here
 * Duplicates are marked using either Picard MarkDuplicates or Sambamba markdup.
 * QC checks utilize functions from Picard via GATK (ie, GATK v4.1.8.1)
 * MethylDackel is used to estimate methylation at each CpG site: https://github.com/dpryan79/MethylDackel
+  * NOTE on MethylDackel: MethylDackel has two steps
+    1) mbias (to evaluate bias as the ends of reads and recommend trimming parameters): Pipeline-suite will run this, however there is no way to programmatically collect the recommended parameters therefore it is up to the user to check these and implement if necessary
+    2) extract (to extract the per-site methylation metrics)
 
 ### How to run on H4H:
 
