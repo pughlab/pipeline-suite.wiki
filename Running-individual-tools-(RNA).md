@@ -7,8 +7,19 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 <pre><code>perl star.pl \
 -t /path/to/rna_pipeline_config.yaml \
 -d /path/to/fastq_rna_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/STAR \
 -b /path/to/output/bam.yaml \
+-c slurm \
+--remove \
+--dry-run { if this is a dry-run } \
+--no-wait { if not a dry-run and you don't want to wait around for it to finish }
+</code></pre>
+
+### run Arriba on raw FASTQ data
+<pre><code>perl arriba.pl \
+-t /path/to/rna_pipeline_config.yaml \
+-d /path/to/fastq_rna_config.yaml \
+-o /path/to/output/directory/Arriba \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -19,7 +30,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 <pre><code>perl fusioncatcher.pl \
 -t /path/to/rna_pipeline_config.yaml \
 -d /path/to/fastq_rna_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/FusionCatcher \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -30,7 +41,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 <pre><code>perl rsem.pl \
 -t /path/to/rna_pipeline_config.yaml \
 -d /path/to/star_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/RSEM \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -41,7 +52,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 <pre><code>perl star_fusion.pl \
 -t /path/to/rna_pipeline_config.yaml \
 -d /path/to/star_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/STAR-Fusion \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -53,7 +64,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 --rna \
 -t /path/to/rna_pipeline_config.yaml \
 -d /path/to/star/bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/GATK \
 -b /path/to/output/bam.yaml \
 -c slurm \
 --remove \
@@ -66,7 +77,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 --rna \
 -t /path/to/rna_pipeline_config.yaml \
 -d /path/to/gatk_bam_config.yaml \
--o /path/to/output/directory \
+-o /path/to/output/directory/HaplotypeCaller \
 -c slurm \
 --remove \
 --dry-run { if this is a dry-run } \
@@ -77,7 +88,7 @@ In all cases, tools will write individual commands to file: `/path/to/output/dir
 <pre><code>perl pughlab_pipeline_auto_report.pl \
 --create_report \
 -t /path/to/rna_pipeline_config.yaml \
--d DATE \
+-d /path/to/bam_config.yaml \
 -c slurm \
 --dry-run
 </code></pre>
