@@ -47,3 +47,15 @@ A full germline-variant detection run proceeds in 3 steps: HaplotypeCaller on ea
 ### PINDEL
 Pindel produces very large log files. Once complete, please remove these files to free up space! For example:
 <pre><code>rm logs/run_pindel_*/slurm/s*out</code></pre>
+
+### Convert your BAM files to CRAM format for archiving
+Once all pipelines have been run, BAM files should be archived and removed from H4H. Converting your BAM files to CRAM format can reduce file size between 10-60% without any information loss. Run the below command using your GATK processed BAM config file and the reference fasta used for your alignments, then delete your BAM files and archive your CRAM files.
+
+<pre><code>module load perl
+perl ~/git/pipeline-suite/scripts/convert_bam_to_cram.pl \
+-d /path/to/processed_bam_config.yaml \
+-r /path/to/reference/genome.fa \
+-o /path/to/output/directory \
+-c slurm \
+--no-wait
+</code></pre>
