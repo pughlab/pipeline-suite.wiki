@@ -1,6 +1,6 @@
-## DNA Pipeline
+## Frequently Asked Questions
 
-1. Why do my jobs keep failing?
+1. Why did my jobs fail?
 2. How do I run variant calling on a single chromosome?
 3. I want to annotate my variants (SNV and INDELs) with OncoKB - how do I do this?
 4. How can I run MutSigCV on my variant calls?
@@ -8,7 +8,7 @@
 6. I have single-end data; can pipeline-suite process this?
 7. How can I run germline (normal-only) samples?
 
-### 1. Why do my jobs keep failing?
+### 1. Why did my jobs fail?
 - make sure you are not using --dry-run
 - check the available disk space; if there is no space available, jobs cannot write to file and will then fail
 - navigate to your PROJECTNAME/logs/run_DNA_pipeline_DATE/ and run the following:
@@ -19,16 +19,17 @@ for i in */slurm/s*out; do
   joblist="${joblist}${joblist:+,}$jobid"; 
 done
 
-sacct -j $joblist --format='JobID,State,JobName' -P 
+sacct -j $joblist --format='JobID,State,JobName' -P | grep 'pughlab'
 </code></pre>
 
 - from here, you can see which job specifically failed. Navigate to this tools' log directory (PROJECTNAME/TOOL/logs) and view the slurm_job_metrics.out file to see which job failed and why
   - if any are OUT_OF_MEMORY or TIMEOUT, simply update the requested time/memory parameters in the dna_pipeline_config.yaml
   - otherwise, if any are FAILED or CANCELLED, read the specific slurm output for that job (./*/slurm-JOBID.out)
+  - if this file is empty, jobs are either still running OR you have run out of disk space and the file couldn't be filled in
 
 Other common reasons for failures:
 - if no jobs ran successfully, there is probably an error in your YAML files (check the whitespace!)
-- if some jobs ran successfully, it is possible that you've tried to run too many jobs at once (especially if running WGS with VarDict/NovoBreak/Pindel/Mavis) - you can only have 10000 jobs submitted at a time. In this case, you may need to run these steps 1 at a time
+- if some jobs ran successfully, it is possible that you've tried to run too many jobs at once (especially if running WGS with all possible tools) - you can only have 5000 jobs submitted at a time. Generally, you can confirm that this is the case if any tool doesn't contain an **output_job_metrics_1/script.sh** file in the logs directory.
 - it's entirely possible that there is a bug in my code. Reach out and let me know!
 
 ***
